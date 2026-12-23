@@ -3,36 +3,168 @@
 #let horizontalrule = line(length: 100%, stroke: 0.5pt + rgb("#C9D1D9"))
 #show: uflosc.with(
   title: "uflosc",
-  subtitle: [One cloud on any hardware, from a single machine to a provider],
-  version: "0.1",
+  subtitle: [One way to run every machine and every cloud],
+  version: "0.2",
   date: none,
   status: "Draft",
   stand: "2026-12-23",
-  rev: "bd7920e",
+  rev: "32554dc",
 )
 
 == 1. Summary
 <1-summary>
-uflosc is planned as cloud software that runs on any hardware: a machine at home, a rack in a company, the servers of
-a provider. It joins machines into one cloud with virtual machines, networks and DNS. Because everyone runs the same
-free software, an environment can move from one cloud to another with its data.
+uflosc is free software for running machines, wherever they are: a server in a rack, a Mac mini on a shelf, a virtual
+machine rented from a provider. It brings them under one management layer, with one interface and one description of
+what should run.
 
-This paper describes a plan. Nothing in it is built yet.
+A machine or a cloud can be connected in three ways:
+
+- #strong[Hypervisor] -- uflosc is installed on the bare machine and runs virtual machines on it.
+- #strong[Agent] -- a small program on a system that already exists, such as macOS or Linux, connects it to uflosc.
+- #strong[Adapter] -- a translator to the interface of another cloud, such as IONOS, AWS, Google Cloud or Azure. Anyone can
+  write one.
+
+The management layer runs on one of these machines or apart from them. One dedicated server can be the whole cloud; so
+can a small rented machine that manages the computers on a desk. The interface is the same in every case.
+
+Because an environment is a description and not a series of clicks, it can be exported and set up somewhere else, if the
+destination has what it needs. A move from one provider to another becomes a plan that can be read before it is carried
+out.
+
+All connections are to speak one open protocol, the #strong[uflosc protocol];. Adapters make it useful before any provider
+supports it; a provider that speaks it needs no adapter.
+
+uflosc is at its beginning. A first management layer exists, with a visual designer and an agent for virtual machines; it
+plans machines and networks but does not start them yet. The hypervisor, the adapters, moving and the protocol described
+here are planned.
+
+uflosc is published by falkOSS under the AGPL-3.0-or-later: one edition, everything included, no telemetry.
 
 == 2. The problem
 <2-the-problem>
-- #strong[Moving is hard.] Each cloud has its own interfaces for machines, networks and rights. What is built for one has to
-  be rebuilt for the next.
-- #strong[Own hardware stays alone.] A Mac mini, a PC and a rented server are three separate things to administer.
-- #strong[Running a cloud is a project of its own.] Software for it exists, but it is made for data centres first. #strong[OPEN];:
-  comparison with Incus, OpenNebula and OpenStack, with sources.
+=== 2.1 Every cloud is its own world
+<21-every-cloud-is-its-own-world>
+The large clouds offer much the same foundation: virtual machines, disks, networks, firewall rules. Each has its own
+names for them, its own interface and its own model of rights. Whoever uses two providers learns two systems and keeps two
+sets of tools. What was built for one has to be built again for the next.
+
+=== 2.2 Your own machines stay outside
+<22-your-own-machines-stay-outside>
+Many people and organisations already have computers that could do the work: a PC under a desk, a Mac mini, a server in the
+basement. They are managed one by one, by hand or with separate tools, and they do not appear next to the rented ones.
+Whether something runs at home or at a provider should be a matter of cost, speed and trust. Often it is decided by which
+tool can reach the machine.
+
+=== 2.3 Leaving is allowed, but still work
+<23-leaving-is-allowed-but-still-work>
+In the European Union, the law is on the side of customers who want to leave. Under the Data Act, contracts have to allow
+switching to another provider or to one\'s own infrastructure, and from 12 January 2027 providers may not charge for the
+switch \[1\].
+
+The right to leave does not do the work of leaving. Providers of infrastructure have to take reasonable measures to help,
+but the regulation does not require them to develop new technologies for it \[1\]. How narrow the technical path can be shows
+in the documentation of Amazon\'s own export service: it cannot export a virtual machine with more than one disk or more
+than one network interface, nor one created from an image of the AWS Marketplace \[2\]. Networks, firewall rules and names
+have to be rebuilt at the destination as well.
 
 == 3. The idea
 <3-the-idea>
-#strong[The same cloud everywhere.] The environment is a description: machines, networks, DNS and rights are one desired
-state. Every interface reads and changes that state, and an environment can be exported with its images and volumes.
+#strong[One way to run every machine and every cloud.] uflosc puts one description above all of them, and one management layer
+that carries it out.
 
-#strong[Compatible means tested.] A public conformance test decides what may call itself compatible with uflosc.
+=== 3.1 Three ways to connect
+<31-three-ways-to-connect>
+#figure(
+  align(center)[#table(
+    columns: 4,
+    align: (auto,auto,auto,auto,),
+    table.header([], [Hypervisor], [Agent], [Adapter],),
+    table.hline(),
+    [#strong[What it is];], [uflosc as the system of the machine], [a program on an existing system], [a translator to another cloud\'s interface],
+    [#strong[For];], [dedicated servers, mini PCs], [a Mac mini, a Linux server, a virtual machine], [IONOS, AWS, Google Cloud, Azure and others],
+    [#strong[Needs];], [the whole machine], [the right to install a program], [a key for the provider\'s interface],
+    [#strong[Hardware];], [planned: x86-64, arm64, RISC-V], [what the system runs on], [the provider\'s],
+  )]
+  , kind: table
+  )
+
+A machine with an agent can take one of two parts. It can be a #strong[host] that runs virtual machines, as a Mac mini does with
+#link("https://omaflake.app")[omaflake];, or it can be managed itself, as a rented virtual machine is. Running the hypervisor
+directly on Apple silicon is not planned for now; Macs join through the agent.
+
+With an adapter, daily work at a provider moves into uflosc: creating, changing and removing machines, networks and disks.
+The contract, the invoice and the account itself remain with the provider.
+
+=== 3.2 The management layer goes where you want
+<32-the-management-layer-goes-where-you-want>
+- #strong[All in one:] one dedicated server runs the hypervisor and the management layer.
+- #strong[Apart:] the management layer runs on a small rented virtual machine, while the machines doing the work are virtual
+  machines on a MacBook Pro at home, connected through an encrypted private network.
+- #strong[Across clouds:] one management layer holds a company\'s own servers and its accounts at two providers.
+
+These are the same software with the same interface, so growing from the first to the last does not mean starting again.
+If the management layer fails, the machines keep running; only changes have to wait.
+
+=== 3.3 A description, not a series of clicks
+<33-a-description-not-a-series-of-clicks>
+Machines, networks, disks and rules are written down as one desired state. The visual designer, the command line and the
+API all change that same description, and uflosc brings reality in line with it.
+
+Sometimes reality changes first, for example when someone edits a machine directly in a provider\'s console. uflosc then
+#strong[reports the difference and asks];: take the change into the description, or undo it. It does neither silently.
+
+=== 3.4 What every cloud has, and what only one has
+<34-what-every-cloud-has-and-what-only-one-has>
+Clouds are not the same, and hiding that would only move the surprise to the day of the move. The uflosc protocol
+therefore sorts what it describes into three levels:
+
+#figure(
+  align(center)[#table(
+    columns: 3,
+    align: (auto,auto,auto,),
+    table.header([Level], [Examples], [In a move],),
+    table.hline(),
+    [#strong[Core] -- every connection must support it], [virtual machines, images, disks, private networks, firewall rules, SSH keys, export and import], [moves along],
+    [#strong[Optional] -- described in one way, offered by some], [DNS, public IP addresses, snapshots, load balancers, object storage, Kubernetes, GPUs, live migration], [moves along if the destination offers it],
+    [#strong[Not portable] -- a provider\'s own], [AWS Lambda, a provider\'s own database services], [shown before the move],
+  )]
+  , kind: table
+  )
+
+Every connection states which functions it has, which processor architectures it runs and how much capacity is free. A user
+can still choose something that is not portable. The point is to know it at that moment, not years later.
+
+=== 3.5 Moving as a plan
+<35-moving-as-a-plan>
+An export holds the description and the images and disks that belong to it, in common formats that can be read without
+uflosc. Anything else would be a lock-in of our own.
+
+An environment fits a destination when capacity, architecture and functions match. A machine built for x86-64, for example,
+does not simply run on an arm64 host. uflosc is meant to check this first and then show a plan: what moves, what does not,
+how long it takes and, where the provider\'s prices are known, what it costs.
+
+To move from IONOS to AWS, both accounts are connected through their adapters. The first version of a move includes an
+interruption: stop, copy, start, check, then point the names to the new place. The old environment stays until the new one
+is confirmed. Public IP addresses usually do not move along, which is why names matter. Where a provider does not hand out a
+disk through its interface, an agent inside the virtual machine copies the data.
+
+=== 3.6 An open protocol
+<36-an-open-protocol>
+The aim is a standard that cloud providers support themselves. Standards of this kind have a problem at the start: providers
+wait for users, and users wait for providers. Adapters are the way around it, because uflosc is useful with the interfaces
+that exist today.
+
+#strong[Compatible means tested.] A public conformance test decides what may call itself compatible with uflosc, for adapters and
+providers alike, including falkOSS\'s own software.
+
+There is related work. The Sovereign European Cloud API (SECA) is an open specification for managing cloud infrastructure,
+sponsored by Aruba and IONOS and published under Apache 2.0 \[3\]. It names “keeping API control with founding members” as one
+of its advantages \[3\]. uflosc plans to support SECA through an adapter, and with it the providers that implement it. A
+protocol of our own remains necessary for what uflosc adds, such as machines of one\'s own, export and moving, and because a
+standard for all providers should not be controlled by some of them.
+
+The same has to hold for falkOSS. Changes to the uflosc protocol are to be discussed and decided in public, no provider is
+to hold a majority over it, and it can pass to a neutral body once others depend on it.
 
 == 4. How it works
 <4-how-it-works>
@@ -62,3 +194,9 @@ the promise: the same cloud on any hardware, so that moving from one provider to
 + #strong[Providers:] isolation of untrusted customers, quotas, a conformance test.
 
 The order is a proposal; there are no dates.
+
+== Sources
+<sources>
++ Regulation (EU) 2023/2854 (Data Act), Articles 25, 29 and 30. #link("https://eur-lex.europa.eu/eli/reg/2023/2854/oj");, retrieved 2026-12-23.
++ Amazon Web Services, #emph[VM Import/Export -- Considerations for instance export];. #link("https://docs.aws.amazon.com/vm-import/latest/userguide/vmexport-limits.html");, retrieved 2026-12-23.
++ SECA -- Sovereign European Cloud API, repository of the specification (README, licence). #link("https://github.com/eu-sovereign-cloud/spec");, retrieved 2026-12-23.
