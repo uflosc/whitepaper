@@ -1,6 +1,6 @@
 # uflosc Whitepaper
 
-The whitepaper of **uflosc** – one cloud on any hardware, from a single machine to a provider. A [falkOSS](https://falkoss.org) project.
+The whitepaper of **uflosc** – one way to run every machine and every cloud. A [falkOSS](https://falkoss.org) project.
 
 | File | Content | Status |
 |---|---|---|
