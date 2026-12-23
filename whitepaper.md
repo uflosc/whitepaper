@@ -1,12 +1,12 @@
 ---
 title: uflosc
 subtitle: "One way to run every machine and every cloud"  # quoted: a tagline may contain a colon; new-project refuses " and \
-version: 0.7
+version: 0.8
 status: Draft
 ---
 
 > [!NOTE]
-> v0.7, 2026-12-23: every section drafted, with the maintainer's decisions of that day. Notes like this one and the
+> v0.8, 2026-12-23: every section drafted, with the maintainer's decisions of that day. Notes like this one and the
 > section "Open points" stay in the Markdown only – the PDF leaves them out. Statements that are not verified yet are
 > marked **OPEN**.
 
@@ -220,8 +220,13 @@ On a bare machine uflosc is the system itself: installed from an image, it start
 runs virtual machines. If it also carries the management layer, one server is a whole cloud, and further machines can join
 it later.
 
-On Linux the base for this exists: KVM, the virtualisation of the Linux kernel. The obvious candidate for the system around
-it is NixOS, because it is itself built from a description. **OPEN:** the decision for NixOS, and how far KVM on RISC-V
+It is built on two things that exist: KVM, the virtualisation of the Linux kernel, and NixOS as the system around it. NixOS is
+itself built from a description, as an environment in uflosc is: the whole system can be updated in one step and set back to
+the state before. omaflake, which runs the virtual machines of the prototype, builds on it too. Whoever installs uflosc does
+not need to know NixOS: the installer asks a few questions, and everything else happens in uflosc.
+
+NixOS offers images for x86-64 and arm64 [19]. RISC-V is not officially supported there and counts as experimental [20], so
+uflosc would have to build and test more itself. This is one reason why RISC-V comes last. **OPEN:** how far KVM on RISC-V
 hardware that can be bought today is ready for daily use.
 
 ### 4.5 Adapters
@@ -466,6 +471,8 @@ enough: software that falkOSS does not trust with its own services is not ready 
 16. Incus documentation, *Architectures*. <https://linuxcontainers.org/incus/docs/main/architectures/>, retrieved 2026-12-23.
 17. Cloudpods, website. <https://www.cloudpods.org/en>, retrieved 2026-12-23.
 18. Cloudpods, *ocboot*, repository of the installer (README, in Chinese). <https://github.com/yunionio/ocboot>, retrieved 2026-12-23.
+19. NixOS, *Download*. <https://nixos.org/download/>, retrieved 2026-12-23.
+20. NixOS Wiki, *RISC-V*. <https://wiki.nixos.org/wiki/RISC-V>, retrieved 2026-12-23.
 
 ---
 

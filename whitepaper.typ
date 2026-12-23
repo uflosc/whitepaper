@@ -4,11 +4,11 @@
 #show: uflosc.with(
   title: "uflosc",
   subtitle: [One way to run every machine and every cloud],
-  version: "0.7",
+  version: "0.8",
   date: none,
   status: "Draft",
   stand: "2026-12-23",
-  rev: "693d325",
+  rev: "f285ae2",
 )
 
 == 1. Summary
@@ -242,8 +242,13 @@ On a bare machine uflosc is the system itself: installed from an image, it start
 runs virtual machines. If it also carries the management layer, one server is a whole cloud, and further machines can join
 it later.
 
-On Linux the base for this exists: KVM, the virtualisation of the Linux kernel. The obvious candidate for the system around
-it is NixOS, because it is itself built from a description. #strong[OPEN:] the decision for NixOS, and how far KVM on RISC-V
+It is built on two things that exist: KVM, the virtualisation of the Linux kernel, and NixOS as the system around it. NixOS is
+itself built from a description, as an environment in uflosc is: the whole system can be updated in one step and set back to
+the state before. omaflake, which runs the virtual machines of the prototype, builds on it too. Whoever installs uflosc does
+not need to know NixOS: the installer asks a few questions, and everything else happens in uflosc.
+
+NixOS offers images for x86-64 and arm64 \[19\]. RISC-V is not officially supported there and counts as experimental \[20\], so
+uflosc would have to build and test more itself. This is one reason why RISC-V comes last. #strong[OPEN:] how far KVM on RISC-V
 hardware that can be bought today is ready for daily use.
 
 === 4.5 Adapters
@@ -509,3 +514,5 @@ enough: software that falkOSS does not trust with its own services is not ready 
 + Incus documentation, #emph[Architectures];. #link("https://linuxcontainers.org/incus/docs/main/architectures/");, retrieved 2026-12-23.
 + Cloudpods, website. #link("https://www.cloudpods.org/en");, retrieved 2026-12-23.
 + Cloudpods, #emph[ocboot];, repository of the installer (README, in Chinese). #link("https://github.com/yunionio/ocboot");, retrieved 2026-12-23.
++ NixOS, #emph[Download];. #link("https://nixos.org/download/");, retrieved 2026-12-23.
++ NixOS Wiki, #emph[RISC-V];. #link("https://wiki.nixos.org/wiki/RISC-V");, retrieved 2026-12-23.
