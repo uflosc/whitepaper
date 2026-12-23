@@ -4,11 +4,11 @@
 #show: uflosc.with(
   title: "uflosc",
   subtitle: [One way to run every machine and every cloud],
-  version: "0.5",
+  version: "0.6",
   date: none,
   status: "Draft",
   stand: "2026-12-23",
-  rev: "771450d",
+  rev: "58f4f0c",
 )
 
 == 1. Summary
@@ -422,8 +422,34 @@ an owner that does not sell it, and a protocol that others can carry on (section
 
 == 7. Licences and governance
 <7-licences-and-governance>
-uflosc is free software under AGPL-3.0-or-later, published by falkOSS -- everything included, no telemetry. There is one
-edition: a provider runs the same software as everyone else.
+#figure(
+  align(center)[#table(
+    columns: 2,
+    align: (auto,auto,),
+    table.header([What], [Licence],),
+    table.hline(),
+    [uflosc: management layer, agents, hypervisor], [AGPL-3.0-or-later],
+    [Specification of the uflosc protocol, this paper], [CC BY 4.0],
+    [Kit for writing adapters, conformance test (planned)], [MIT],
+  )]
+  , kind: table
+  )
+
+The AGPL keeps the software free, also when somebody offers it as a service: whoever changes uflosc and lets others use it
+over a network has to offer them the changed source. The protocol is deliberately more open. A provider can support it, and
+anyone can write an adapter, under a licence of their own choice.
+
+uflosc is published by falkOSS, a non-profit company in formation in Falkensee near Berlin. Its rules apply here as well:
+
+- #strong[One edition.] Everything is included, for a household as for a provider. Money is earned with work, such as operation,
+  support and development, never with unlocking functions.
+- #strong[No telemetry.] uflosc connects only where it is technically necessary or where its users ask it to.
+- #strong[In the open.] Plans, reviews and decisions about the software and the protocol are public. Contributions are signed off
+  under the Developer Certificate of Origin; there is no contributor agreement that hands over rights.
+
+The name uflosc is not covered by these licences. Anyone may use, change and share the software, but “compatible with uflosc”
+is to be said only of what passes the conformance test. How the protocol is protected from the interests of single owners,
+falkOSS included, is described in section 3.6.
 
 == 8. The name
 <8-the-name>
@@ -433,12 +459,24 @@ the promise: the same cloud on any hardware, so that moving from one provider to
 
 == 9. Roadmap
 <9-roadmap>
-+ #strong[Prototype:] two machines, three virtual machines, one private network, one move with data.
-+ #strong[Move between clouds:] export an environment and import it into a separate installation.
-+ #strong[Designer:] the environment as a picture that can be edited.
-+ #strong[Providers:] isolation of untrusted customers, quotas, a conformance test.
+The first user of uflosc is falkOSS itself. The first goal is that falkOSS runs its own cloud with it, on its own machines;
+after that, together with IONOS.
 
-The order is a proposal; there are no dates.
++ #strong[Prototype.] Two machines with omaflake and an agent on each host, three virtual machines, one private network, one move
+  with data.
++ #strong[Hypervisor.] uflosc runs directly on a server, with the management layer on the same machine if wanted: first x86-64,
+  then arm64, later RISC-V.
++ #strong[falkOSS runs on it.] The services of falkOSS move to its own uflosc cloud, one after the other, beginning with those that
+  may fail. Backups and a tested way back come first.
++ #strong[IONOS.] The first adapter: at first it only reads, then it manages. falkOSS\'s own machines and its account at IONOS
+  become one cloud.
++ #strong[Moving.] Environments move between own hardware and IONOS in both directions, with a check, a plan and a way back.
++ #strong[Protocol 1.0.] A second adapter, for another provider or for SECA, shows whether the protocol holds beyond one cloud. Then
+  it is fixed, together with its conformance test.
++ #strong[Providers.] Separation of customers who do not trust each other, limits for each of them, and an independent review.
+
+The protocol grows from the first step on and is published as a draft along the way. Step 3 decides whether uflosc is good
+enough: software that falkOSS does not trust with its own services is not ready for others. There are no dates.
 
 == Sources
 <sources>

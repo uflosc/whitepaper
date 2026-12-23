@@ -1,14 +1,14 @@
 ---
 title: uflosc
 subtitle: "One way to run every machine and every cloud"  # quoted: a tagline may contain a colon; new-project refuses " and \
-version: 0.5
+version: 0.6
 status: Draft
 ---
 
 > [!NOTE]
-> v0.5, 2026-12-23: sections 1 to 6 written with the maintainer's decisions of that day; sections 7 to 9 are still the
-> outline of v0.1. Notes like this one and the section "Open points" stay in the Markdown only – the PDF leaves them
-> out. Statements that are not verified yet are marked **OPEN**.
+> v0.6, 2026-12-23: every section drafted, with the maintainer's decisions of that day. Notes like this one and the
+> section "Open points" stay in the Markdown only – the PDF leaves them out. Statements that are not verified yet are
+> marked **OPEN**.
 
 ## 1. Summary
 
@@ -386,8 +386,27 @@ an owner that does not sell it, and a protocol that others can carry on (section
 
 ## 7. Licences and governance
 
-uflosc is free software under AGPL-3.0-or-later, published by falkOSS – everything included, no telemetry. There is one
-edition: a provider runs the same software as everyone else.
+| What | Licence |
+|---|---|
+| uflosc: management layer, agents, hypervisor | AGPL-3.0-or-later |
+| Specification of the uflosc protocol, this paper | CC BY 4.0 |
+| Kit for writing adapters, conformance test (planned) | MIT |
+
+The AGPL keeps the software free, also when somebody offers it as a service: whoever changes uflosc and lets others use it
+over a network has to offer them the changed source. The protocol is deliberately more open. A provider can support it, and
+anyone can write an adapter, under a licence of their own choice.
+
+uflosc is published by falkOSS, a non-profit company in formation in Falkensee near Berlin. Its rules apply here as well:
+
+- **One edition.** Everything is included, for a household as for a provider. Money is earned with work, such as operation,
+  support and development, never with unlocking functions.
+- **No telemetry.** uflosc connects only where it is technically necessary or where its users ask it to.
+- **In the open.** Plans, reviews and decisions about the software and the protocol are public. Contributions are signed off
+  under the Developer Certificate of Origin; there is no contributor agreement that hands over rights.
+
+The name uflosc is not covered by these licences. Anyone may use, change and share the software, but “compatible with uflosc”
+is to be said only of what passes the conformance test. How the protocol is protected from the interests of single owners,
+falkOSS included, is described in section 3.6.
 
 ## 8. The name
 
@@ -397,12 +416,24 @@ the promise: the same cloud on any hardware, so that moving from one provider to
 
 ## 9. Roadmap
 
-1. **Prototype:** two machines, three virtual machines, one private network, one move with data.
-2. **Move between clouds:** export an environment and import it into a separate installation.
-3. **Designer:** the environment as a picture that can be edited.
-4. **Providers:** isolation of untrusted customers, quotas, a conformance test.
+The first user of uflosc is falkOSS itself. The first goal is that falkOSS runs its own cloud with it, on its own machines;
+after that, together with IONOS.
 
-The order is a proposal; there are no dates.
+1. **Prototype.** Two machines with omaflake and an agent on each host, three virtual machines, one private network, one move
+   with data.
+2. **Hypervisor.** uflosc runs directly on a server, with the management layer on the same machine if wanted: first x86-64,
+   then arm64, later RISC-V.
+3. **falkOSS runs on it.** The services of falkOSS move to its own uflosc cloud, one after the other, beginning with those that
+   may fail. Backups and a tested way back come first.
+4. **IONOS.** The first adapter: at first it only reads, then it manages. falkOSS's own machines and its account at IONOS
+   become one cloud.
+5. **Moving.** Environments move between own hardware and IONOS in both directions, with a check, a plan and a way back.
+6. **Protocol 1.0.** A second adapter, for another provider or for SECA, shows whether the protocol holds beyond one cloud. Then
+   it is fixed, together with its conformance test.
+7. **Providers.** Separation of customers who do not trust each other, limits for each of them, and an independent review.
+
+The protocol grows from the first step on and is published as a draft along the way. Step 3 decides whether uflosc is good
+enough: software that falkOSS does not trust with its own services is not ready for others. There are no dates.
 
 ## Sources
 
@@ -427,12 +458,10 @@ The order is a proposal; there are no dates.
 
 ## Open points
 
-- OPEN: which providers implement SECA; whether
-  DNS, export and moving are really missing there (not found in the list of resources on 2026-12-23).
+- OPEN: which providers implement SECA; whether DNS, export and moving are really missing there (not found in the list of
+  resources on 2026-12-23).
 - OPEN: name and licences of the protocol's repository (proposed: `uflosc/protocol`, specification CC BY 4.0, SDK for
   adapters MIT).
-- OPEN: sections 7 to 9 follow the outline of v0.1 and have to be brought in line with sections 1 to 6 (governance,
-  roadmap).
 - OPEN: try Cloudpods; the licence of CloudMux.
 - OPEN: storage and replication.
 - OPEN: what Apple's licence terms allow for macOS guests.
