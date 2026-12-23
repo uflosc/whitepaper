@@ -1,12 +1,12 @@
 ---
 title: uflosc
 subtitle: "One way to run every machine and every cloud"  # quoted: a tagline may contain a colon; new-project refuses " and \
-version: 0.2
+version: 0.3
 status: Draft
 ---
 
 > [!NOTE]
-> v0.2, 2026-12-23: sections 1 to 3 written with the maintainer's decisions of that day; sections 4 to 7 are still the
+> v0.3, 2026-12-23: sections 1 to 4 written with the maintainer's decisions of that day; sections 5 to 7 are still the
 > outline of v0.1. Notes like this one and the section "Open points" stay in the Markdown only – the PDF leaves them
 > out. Statements that are not verified yet are marked **OPEN**.
 
@@ -81,8 +81,9 @@ that carries it out.
 | **Hardware** | planned: x86-64, arm64, RISC-V | what the system runs on | the provider's |
 
 A machine with an agent can take one of two parts. It can be a **host** that runs virtual machines, as a Mac mini does with
-[omaflake](https://omaflake.app), or it can be managed itself, as a rented virtual machine is. Running the hypervisor
-directly on Apple silicon is not planned for now; Macs join through the agent.
+[omaflake](https://omaflake.app), or it can be managed itself, as a rented virtual machine is. Macs join
+through the agent. The hypervisor may follow on Apple silicon if Linux becomes ready for it there, which the Asahi Linux
+project works on [4]; without that, it will not.
 
 With an adapter, daily work at a provider moves into uflosc: creating, changing and removing machines, networks and disks.
 The contract, the invoice and the account itself remain with the provider.
@@ -149,16 +150,124 @@ protocol of our own remains necessary for what uflosc adds, such as machines of 
 standard for all providers should not be controlled by some of them.
 
 The same has to hold for falkOSS. Changes to the uflosc protocol are to be discussed and decided in public, no provider is
-to hold a majority over it, and it can pass to a neutral body once others depend on it.
+to hold a majority over it, and it is not for sale. In the long run falkOSS aims for a foundation of its own, which would then
+be the home of uflosc and its protocol. If there is an independent body that can protect them better, they can pass to it.
 
 ## 4. How it works
 
-An agent on each machine compares the desired state with what runs there and closes the gap. A private network connects
-the machines. The proposed parts, and what is still open, are in the
-[concept](https://github.com/uflosc/uflosc/blob/main/docs/concept.md).
+### 4.1 The parts
 
-The first prototype joins two machines: a mini PC with an AMD processor, running a NixOS x86-64 virtual machine, and a
-Mac with Apple Silicon, running NixOS and macOS arm64 virtual machines. The virtual machines run on omaflake.
+```
+        designer · command line · API
+                      |
+               management layer
+       description · journal · planning
+       |              |              |
+   hypervisor       agent         adapter
+       |              |              |
+      bare         existing       another
+     metal          system         cloud
+```
+
+| Part | Task | State |
+|---|---|---|
+| **Management layer** | holds the description, plans, gives orders, asks people | a first version exists: it plans, but starts nothing yet |
+| **Agent in a virtual machine** | makes the machine known and applies its settings | exists, for SSH keys |
+| **Agent on a host** | runs virtual machines on an existing system | planned, first with omaflake |
+| **Hypervisor** | is the system of a bare machine and runs virtual machines | planned |
+| **Adapter** | translates between the uflosc protocol and a provider's interface | planned |
+
+The management layer decides what should be; the connections know how it is done in their place. It does not need to know
+whether a virtual machine runs on a mini PC or at a provider. It asks each connection what it can do and gives all of them
+the same kind of order.
+
+### 4.2 The description and its journal
+
+A cloud is the sum of its changes. Every change – a new network, a larger disk, another host – is one signed entry in a
+journal, and reading the journal from the start gives the current description. This answers who changed what and when, and
+it makes a copy of the journal, together with the cloud's key, a complete backup of the description. The disks need backups
+of their own.
+
+What is and what should be are kept apart. The journal holds what should be. What is comes from the connections, which
+report it regularly. If the two differ and uflosc did not cause it, it reports the difference and asks (section 3.3).
+
+### 4.3 Connecting a machine
+
+A machine joins with an **invite**, one line that is copied into it. This part exists for virtual machines, and hosts are to
+join in the same way:
+
+1. The management layer issues an invite. It names the cloud and holds a secret, works once and expires after an hour unless
+   set otherwise.
+2. The agent makes a key of its own and proves that it has the secret, without sending it.
+3. From then on both sides sign every message, with a classical and a post-quantum signature together (Ed25519 and
+   ML-DSA-65).
+
+**The agent asks; it does not listen.** It opens the connection to the management layer, so a machine at home needs no open
+port and no fixed address. The management layer has to be reachable for its machines, not the other way round.
+
+**Orders are not commands.** An agent has code for a fixed list of tasks and applies the settings for them. There is no way
+to send it an arbitrary command. This limits what somebody can do who gains control of the management layer, but it does not
+make that harmless: whoever may set SSH keys can log in.
+
+### 4.4 The hypervisor
+
+On a bare machine uflosc is the system itself: installed from an image, it starts, joins a cloud or founds a new one, and
+runs virtual machines. If it also carries the management layer, one server is a whole cloud, and further machines can join
+it later.
+
+On Linux the base for this exists: KVM, the virtualisation of the Linux kernel. The obvious candidate for the system around
+it is NixOS, because it is itself built from a description. **OPEN:** the decision for NixOS, and how far KVM on RISC-V
+hardware that can be bought today is ready for daily use.
+
+### 4.5 Adapters
+
+An adapter does three things: it states what the provider offers, reports what exists there, and carries out orders through
+the provider's interface. It runs as a program of its own, apart from the management layer, with only the key for its own
+provider. An error in one adapter then does not stop the others, and an adapter can be written in any language.
+
+When an account is connected for the first time, uflosc only reads. It shows what is there, and the user chooses what
+becomes part of the description. Everything else stays untouched. A company can therefore start with an account that has
+grown over years, without rebuilding it.
+
+### 4.6 The private network
+
+Virtual machines of one environment should reach each other by name, wherever they run. The plan is an encrypted network
+between the machines, built on WireGuard, with the virtual networks of the description on top. The management layer hands
+out keys and addresses, but the traffic goes directly between the machines where possible. It continues when the management
+layer is away.
+
+Two cases need more than that. Machines behind home routers often cannot reach each other directly and need a relay, which
+passes on encrypted data it cannot read. And a provider's own networks can be used within that provider, with a gateway to
+the rest. **OPEN:** the relay, the gateway, and the way into the network for macOS guests.
+
+### 4.7 A move, step by step
+
+A company moves an environment of three virtual machines from IONOS to AWS:
+
+1. **Connect.** Both accounts are connected. For planning, a key that can only read is enough, if the provider offers one.
+2. **Compare.** uflosc checks what the environment needs against what the destination offers: architecture, sizes, functions,
+   free capacity.
+3. **Plan.** The plan lists what moves, what is replaced – a public IP address, for example – and what has no equivalent. It
+   estimates the interruption and the cost. Nothing has been changed so far.
+4. **Prepare.** After approval, networks, firewall rules and empty machines are created at the destination.
+5. **Copy.** The machines are stopped and their disks copied through the provider's export. Where that is not possible, only the
+   services in the machine are stopped, and an agent inside it copies the data. Checksums show that the copy is complete.
+6. **Check.** The machines start at the destination. People, or tests they have written, confirm that everything works.
+7. **Switch.** The names are pointed to the new addresses.
+8. **Clean up.** The old environment stays, stopped, until someone confirms its removal.
+
+Until step 7, going back means starting the old machines again. After it, new data exists only at the destination, and going
+back is a move of its own. uflosc says so before the switch.
+
+A move between a server in the basement and a provider follows the same steps, as does one between two of your own machines.
+Shorter interruptions, by copying most of the data while the machines still run, are a later step.
+
+### 4.8 Where it starts
+
+The first prototype joins two machines: a mini PC with an AMD processor, running a NixOS x86-64 virtual machine, and a Mac
+with Apple silicon, running NixOS and macOS arm64 virtual machines. The virtual machines run on
+[omaflake](https://omaflake.app), which can already build, start, export and import them. More on the state of the work is in
+the [concept](https://github.com/uflosc/uflosc/blob/main/docs/concept.md).
 
 ## 5. Licences and governance
 
@@ -185,6 +294,7 @@ The order is a proposal; there are no dates.
 1. Regulation (EU) 2023/2854 (Data Act), Articles 25, 29 and 30. <https://eur-lex.europa.eu/eli/reg/2023/2854/oj>, retrieved 2026-12-23.
 2. Amazon Web Services, *VM Import/Export – Considerations for instance export*. <https://docs.aws.amazon.com/vm-import/latest/userguide/vmexport-limits.html>, retrieved 2026-12-23.
 3. SECA – Sovereign European Cloud API, repository of the specification (README, licence). <https://github.com/eu-sovereign-cloud/spec>, retrieved 2026-12-23.
+4. Asahi Linux, *Linux on Apple Silicon* and its feature support. <https://asahilinux.org>, retrieved 2026-12-23.
 
 ---
 
@@ -194,8 +304,8 @@ The order is a proposal; there are no dates.
   DNS, export and moving are really missing there (not found in the list of resources on 2026-12-23).
 - OPEN: name and licences of the protocol's repository (proposed: `uflosc/protocol`, specification CC BY 4.0, SDK for
   adapters MIT).
-- OPEN: sections 4 to 7 follow the outline of v0.1 and have to be brought in line with sections 1 to 3 (three ways to
-  connect, keys of providers, security, roadmap).
+- OPEN: sections 5 to 7 follow the outline of v0.1 and have to be brought in line with sections 1 to 4 (governance,
+  roadmap); sections on security (keys of providers) and related work are missing.
 - OPEN: comparison with existing software, with sources.
 - OPEN: storage and replication.
 - OPEN: what Apple's licence terms allow for macOS guests.
