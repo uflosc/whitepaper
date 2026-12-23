@@ -1,12 +1,12 @@
 ---
 title: uflosc
 subtitle: "One way to run every machine and every cloud"  # quoted: a tagline may contain a colon; new-project refuses " and \
-version: 0.6
+version: 0.7
 status: Draft
 ---
 
 > [!NOTE]
-> v0.6, 2026-12-23: every section drafted, with the maintainer's decisions of that day. Notes like this one and the
+> v0.7, 2026-12-23: every section drafted, with the maintainer's decisions of that day. Notes like this one and the
 > section "Open points" stay in the Markdown only – the PDF leaves them out. Statements that are not verified yet are
 > marked **OPEN**.
 
@@ -180,6 +180,11 @@ be the home of uflosc and its protocol. If there is an independent body that can
 The management layer decides what should be; the connections know how it is done in their place. It does not need to know
 whether a virtual machine runs on a mini PC or at a provider. It asks each connection what it can do and gives all of them
 the same kind of order.
+
+Management layer and agents are written in Rust and share code, and the hypervisor is planned the same way. Each is a single program that
+needs no runtime environment and, so far, no database. This keeps an agent small enough for any machine and lets the
+management layer run on a small rented one. It also lets uflosc use the signatures and the journal of kernoid, another falkOSS
+project, directly.
 
 ### 4.2 The description and its journal
 
@@ -364,8 +369,14 @@ Cloudpods already does a good part of what section 3 describes. It manages one's
 Google Cloud and many other providers, hides their differences and offers one interface for all of them [13]. This shows that
 the approach works, and it would be wrong to present it as new.
 
-uflosc sets out to add what the description of Cloudpods does not name:
+In the number of providers and services Cloudpods is far ahead, and uflosc does not try to catch up there. It differs in where
+it begins and in what the description of Cloudpods does not name:
 
+- **Europe first.** The public clouds Cloudpods lists are the large American ones and many Chinese ones, but none from Europe
+  [13]. uflosc begins with IONOS, a European provider, and European law gives customers the right to switch that uflosc is meant
+  to make practical (section 2.3).
+- **A small foundation.** Cloudpods runs in Kubernetes [17], and its installer asks for at least four processor cores and 8 GB
+  of memory [18]. The management layer of uflosc is one program.
 - **An open protocol with a conformance test**, which providers can support themselves, instead of one program that knows all
   the others.
 - **Moving as a central function**, with a check, a plan and a way back.
@@ -428,7 +439,7 @@ after that, together with IONOS.
 4. **IONOS.** The first adapter: at first it only reads, then it manages. falkOSS's own machines and its account at IONOS
    become one cloud.
 5. **Moving.** Environments move between own hardware and IONOS in both directions, with a check, a plan and a way back.
-6. **Protocol 1.0.** A second adapter, for another provider or for SECA, shows whether the protocol holds beyond one cloud. Then
+6. **Protocol 1.0.** A second adapter, for another European provider or for SECA, shows whether the protocol holds beyond one cloud. Then
    it is fixed, together with its conformance test.
 7. **Providers.** Separation of customers who do not trust each other, limits for each of them, and an independent review.
 
@@ -453,6 +464,8 @@ enough: software that falkOSS does not trust with its own services is not ready 
 14. Mist Community Edition, repository (README). <https://github.com/mistio/mist-ce>, retrieved 2026-12-23.
 15. Proxmox VE Administration Guide, *Installing Proxmox VE*. <https://pve.proxmox.com/pve-docs/chapter-pve-installation.html>, retrieved 2026-12-23.
 16. Incus documentation, *Architectures*. <https://linuxcontainers.org/incus/docs/main/architectures/>, retrieved 2026-12-23.
+17. Cloudpods, website. <https://www.cloudpods.org/en>, retrieved 2026-12-23.
+18. Cloudpods, *ocboot*, repository of the installer (README, in Chinese). <https://github.com/yunionio/ocboot>, retrieved 2026-12-23.
 
 ---
 

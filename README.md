@@ -4,7 +4,7 @@ The whitepaper of **uflosc** – one cloud on any hardware, from a single machin
 
 | File | Content | Status |
 |---|---|---|
-| [whitepaper.md](whitepaper.md) | the whitepaper – the only source | v0.6, draft |
+| [whitepaper.md](whitepaper.md) | the whitepaper – the only source | v0.7, draft |
 | [whitepaper.pdf](whitepaper.pdf) | set with Typst from the Markdown | generated |
 
 ## Building
