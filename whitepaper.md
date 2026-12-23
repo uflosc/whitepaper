@@ -1,12 +1,12 @@
 ---
 title: uflosc
 subtitle: "One way to run every machine and every cloud"  # quoted: a tagline may contain a colon; new-project refuses " and \
-version: 0.3
+version: 0.4
 status: Draft
 ---
 
 > [!NOTE]
-> v0.3, 2026-12-23: sections 1 to 4 written with the maintainer's decisions of that day; sections 5 to 7 are still the
+> v0.4, 2026-12-23: sections 1 to 5 written with the maintainer's decisions of that day; sections 6 to 8 are still the
 > outline of v0.1. Notes like this one and the section "Open points" stay in the Markdown only – the PDF leaves them
 > out. Statements that are not verified yet are marked **OPEN**.
 
@@ -269,18 +269,91 @@ with Apple silicon, running NixOS and macOS arm64 virtual machines. The virtual 
 [omaflake](https://omaflake.app), which can already build, start, export and import them. More on the state of the work is in
 the [concept](https://github.com/uflosc/uflosc/blob/main/docs/concept.md).
 
-## 5. Licences and governance
+## 5. Security
+
+One place to manage everything is also one place to attack. Whoever takes over the management layer reaches every machine and
+every provider connected to it. This section says how uflosc is meant to limit that, and where the limits are.
+
+### 5.1 Keys of providers
+
+Adapters do not exist yet. These are the rules they are to be built by:
+
+- **As few rights as possible.** Every adapter states which rights it needs and for what, and brings a template for the
+  provider's rights system. A key that can only read is enough to look around and to plan a move. If a provider offers only
+  full access, uflosc says so before the key is entered.
+- **Kept encrypted, never shown.** Keys of providers are encrypted where they are stored. They can be replaced but not read
+  back, and they never appear in an export, in the journal or in the interface.
+- **One adapter, one key.** An adapter runs as a program of its own, receives only the key of its own provider and may
+  connect only to that provider.
+- **Known adapters.** Anyone can write an adapter, so an installation has to be a deliberate choice: adapters are signed,
+  their version is fixed, and an update that asks for more rights has to be approved again.
+
+After a restart, the management layer can continue on its own or wait until somebody unlocks the keys. Continuing is the
+default, because a cloud should not stand still at night. Where the hardware has a security chip (TPM), the keys are bound to
+it, so that a copied disk is not enough to read them. Unlocking by hand is available for those who need more. In both cases
+the machines keep running.
+
+### 5.2 People
+
+People sign in through kernoid, another falkOSS project, or on the computer the management layer runs on. Three roles exist
+today: a **viewer** sees the cloud, an **operator** also changes networks and machines, and an **admin** also changes hosts
+and decides which agents belong to it. Rights for single networks or environments are planned.
+
+Also planned: some actions need a confirmation that names what will happen – deleting data, carrying out a move, and anything
+above a cost limit. Teams can require a second person for them.
+
+### 5.3 The journal as evidence
+
+The entries of the journal are signed and linked to each other. A changed entry, or one missing in the middle, is noticed when
+the journal is read. Two limits remain today:
+
+- **All entries are signed with the key of the cloud.** The journal names the person who made a change, but it is the
+  management layer that says so.
+- **A shortened journal** looks like an older one. Noticing this needs a copy, or a signed state, kept somewhere else.
+
+### 5.4 If the management layer is taken over
+
+An attacker who controls the running management layer can do what it is allowed to do. Confirmations do not stop them, because
+the same management layer asks for them. What limits the damage is outside it: narrow rights at the provider, agents that only
+know a fixed list of tasks, and backups that the management layer cannot delete.
+
+One step goes further, and it is proposed here for the hypervisor and for agents on hosts: **they check approvals
+themselves.** People sign risky actions with keys of their own, and a host deletes a disk only if it sees the signatures its
+rules ask for. A management layer that has been taken over could then no longer order this alone. plektaro, the forge of
+falkOSS, follows the same idea for deployments. For a provider's cloud this does not work in the same way, since the provider
+only checks its own key. **OPEN:** the decision for this step and its design.
+
+### 5.5 Who shares a machine
+
+uflosc is at first for machines whose users trust each other: a household, an association, a company. A provider that rents to
+strangers needs much more, such as strict separation of virtual machines, networks and storage, limits for each customer, and
+quick updates when a flaw in the virtualisation becomes known. This is a goal, and until it has been built and independently
+reviewed, uflosc should not be used for it.
+
+### 5.6 What uflosc protects against, and what it does not
+
+| Situation | Protection |
+|---|---|
+| Somebody reads or changes messages between agent and cloud | changes are noticed, since both sides sign (exists); against reading, TLS or the private network is needed |
+| A lost or stolen invite | works once and expires (exists); an agent that should not be there can be put out |
+| A broken or malicious adapter | reaches only its own provider, with the rights of its key (planned) |
+| A stolen disk of the management layer | keys encrypted and bound to the hardware (planned); today the key of the cloud lies in a file that only its user can read |
+| A management layer that has been taken over | damage limited, not prevented (section 5.4) |
+| A provider that reads the machines it hosts | none by uflosc; whoever runs the hardware has to be trusted |
+| Flaws in uflosc itself | a reporting address, tests and an independent review before the first stable version – **OPEN:** who pays for the review |
+
+## 6. Licences and governance
 
 uflosc is free software under AGPL-3.0-or-later, published by falkOSS – everything included, no telemetry. There is one
 edition: a provider runs the same software as everyone else.
 
-## 6. The name
+## 7. The name
 
 *uflosc* stands for **U**niversal **F**ree **L**ibre **O**pen **S**ource **C**loud, spoken “you-flosk”. *Universal* is
 the promise: the same cloud on any hardware, so that moving from one provider to another stays easy. The command is
 `ufl`.
 
-## 7. Roadmap
+## 8. Roadmap
 
 1. **Prototype:** two machines, three virtual machines, one private network, one move with data.
 2. **Move between clouds:** export an environment and import it into a separate installation.
@@ -304,8 +377,8 @@ The order is a proposal; there are no dates.
   DNS, export and moving are really missing there (not found in the list of resources on 2026-12-23).
 - OPEN: name and licences of the protocol's repository (proposed: `uflosc/protocol`, specification CC BY 4.0, SDK for
   adapters MIT).
-- OPEN: sections 5 to 7 follow the outline of v0.1 and have to be brought in line with sections 1 to 4 (governance,
-  roadmap); sections on security (keys of providers) and related work are missing.
+- OPEN: sections 6 to 8 follow the outline of v0.1 and have to be brought in line with sections 1 to 5 (governance,
+  roadmap); a section on related work is missing.
 - OPEN: comparison with existing software, with sources.
 - OPEN: storage and replication.
 - OPEN: what Apple's licence terms allow for macOS guests.
