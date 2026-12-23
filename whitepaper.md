@@ -1,12 +1,12 @@
 ---
 title: uflosc
 subtitle: "One way to run every machine and every cloud"  # quoted: a tagline may contain a colon; new-project refuses " and \
-version: 0.4
+version: 0.5
 status: Draft
 ---
 
 > [!NOTE]
-> v0.4, 2026-12-23: sections 1 to 5 written with the maintainer's decisions of that day; sections 6 to 8 are still the
+> v0.5, 2026-12-23: sections 1 to 6 written with the maintainer's decisions of that day; sections 7 to 9 are still the
 > outline of v0.1. Notes like this one and the section "Open points" stay in the Markdown only – the PDF leaves them
 > out. Statements that are not verified yet are marked **OPEN**.
 
@@ -317,11 +317,11 @@ An attacker who controls the running management layer can do what it is allowed 
 the same management layer asks for them. What limits the damage is outside it: narrow rights at the provider, agents that only
 know a fixed list of tasks, and backups that the management layer cannot delete.
 
-One step goes further, and it is proposed here for the hypervisor and for agents on hosts: **they check approvals
-themselves.** People sign risky actions with keys of their own, and a host deletes a disk only if it sees the signatures its
-rules ask for. A management layer that has been taken over could then no longer order this alone. plektaro, the forge of
-falkOSS, follows the same idea for deployments. For a provider's cloud this does not work in the same way, since the provider
-only checks its own key. **OPEN:** the decision for this step and its design.
+The goal goes further for the hypervisor and for agents on hosts: **they check approvals themselves.** People sign risky
+actions with keys of their own, and a host deletes a disk only if it sees the signatures its rules ask for. A management layer
+that has been taken over can then no longer order this alone. plektaro, the forge of falkOSS, follows the same idea for
+deployments. For a provider's cloud this does not work in the same way, since the provider only checks its own key. The first
+prototype does not include it. **OPEN:** how people keep these keys, and what happens when one is lost.
 
 ### 5.5 Who shares a machine
 
@@ -342,18 +342,60 @@ reviewed, uflosc should not be used for it.
 | A provider that reads the machines it hosts | none by uflosc; whoever runs the hardware has to be trusted |
 | Flaws in uflosc itself | a reporting address, tests and an independent review before the first stable version – **OPEN:** who pays for the review |
 
-## 6. Licences and governance
+## 6. Related work
+
+Much of what uflosc needs has been done before, separately and often well. This section says what exists, what uflosc learns
+from it and where it differs. It rests on the projects' own documentation, read on 2026-12-23.
+
+| Project | What it is | In relation to uflosc |
+|---|---|---|
+| **Proxmox VE**, with Proxmox Datacenter Manager | a complete platform for virtual machines and containers on one's own servers; Datacenter Manager oversees several Proxmox installations [5][6] | the measure for the hypervisor: easy to install, everything in one place. It manages Proxmox systems, not the clouds of other providers. On arm64 it is officially supported on two NVIDIA platforms, elsewhere best effort [15] |
+| **Incus** | a manager for system containers and virtual machines, from one machine to a cluster, under Apache 2.0 [7] | a model for a small, clear interface, and for many architectures, RISC-V among them [16]. Its server needs Linux [8] |
+| **OpenNebula** | a platform for private clouds that can extend to providers such as AWS and Scaleway [9] | the closest among the classic private clouds; it extends an OpenNebula cloud onto rented machines |
+| **OpenStack** | a cloud operating system for the resources of a whole data centre [10] | made for large installations; planned to be reached through an adapter |
+| **OpenTofu** | describes infrastructure at many providers in text files and shows a plan before it changes anything [11] | the plan before the change is an idea uflosc takes over. The descriptions use each provider's own kinds of resources |
+| **Crossplane** | a framework, based on Kubernetes, for building control planes; it corrects differences from the desired state by itself [12] | the desired state as the centre. uflosc asks before it corrects, and needs no Kubernetes |
+| **Cloudpods** | “a cloud on clouds”: one interface for its own KVM machines, bare metal, VMware, Proxmox VE and many public clouds, under Apache 2.0 [13] | the closest to uflosc, see below |
+| **SECA** | a specification for the interfaces of European clouds [3] | see section 3.6 |
+
+### 6.1 The closest: Cloudpods
+
+Cloudpods already does a good part of what section 3 describes. It manages one's own servers and accounts at AWS, Azure,
+Google Cloud and many other providers, hides their differences and offers one interface for all of them [13]. This shows that
+the approach works, and it would be wrong to present it as new.
+
+uflosc sets out to add what the description of Cloudpods does not name:
+
+- **An open protocol with a conformance test**, which providers can support themselves, instead of one program that knows all
+  the others.
+- **Moving as a central function**, with a check, a plan and a way back.
+- **Machines that keep their own system**, such as a Mac mini with an agent.
+- **Approvals that hosts check themselves** (section 5.4).
+
+**OPEN:** a trial of Cloudpods, to confirm these differences in use, and whether its
+library for other clouds, CloudMux, can help in building adapters.
+
+### 6.2 What happens when the owner changes
+
+Mist was another open platform for many clouds, with a free community edition and a paid enterprise edition. In December 2023
+Dell Technologies acquired the company behind it. Since then, according to the project itself, the enterprise edition is no
+longer available and the community edition has not been maintained, apart from some security fixes by the community [14].
+
+The code stayed free, but the work on it stopped. This is why the home of uflosc matters as much as its licence: one edition,
+an owner that does not sell it, and a protocol that others can carry on (sections 3.6 and 7).
+
+## 7. Licences and governance
 
 uflosc is free software under AGPL-3.0-or-later, published by falkOSS – everything included, no telemetry. There is one
 edition: a provider runs the same software as everyone else.
 
-## 7. The name
+## 8. The name
 
 *uflosc* stands for **U**niversal **F**ree **L**ibre **O**pen **S**ource **C**loud, spoken “you-flosk”. *Universal* is
 the promise: the same cloud on any hardware, so that moving from one provider to another stays easy. The command is
 `ufl`.
 
-## 8. Roadmap
+## 9. Roadmap
 
 1. **Prototype:** two machines, three virtual machines, one private network, one move with data.
 2. **Move between clouds:** export an environment and import it into a separate installation.
@@ -368,6 +410,18 @@ The order is a proposal; there are no dates.
 2. Amazon Web Services, *VM Import/Export – Considerations for instance export*. <https://docs.aws.amazon.com/vm-import/latest/userguide/vmexport-limits.html>, retrieved 2026-12-23.
 3. SECA – Sovereign European Cloud API, repository of the specification (README, licence). <https://github.com/eu-sovereign-cloud/spec>, retrieved 2026-12-23.
 4. Asahi Linux, *Linux on Apple Silicon* and its feature support. <https://asahilinux.org>, retrieved 2026-12-23.
+5. Proxmox, *Proxmox Virtual Environment – Overview*. <https://www.proxmox.com/en/products/proxmox-virtual-environment/overview>, retrieved 2026-12-23.
+6. Proxmox, *Proxmox Datacenter Manager – Introduction*. <https://pdm.proxmox.com/docs/introduction.html>, retrieved 2026-12-23.
+7. Incus, repository (README). <https://github.com/lxc/incus>, retrieved 2026-12-23.
+8. Incus documentation, *Requirements*. <https://linuxcontainers.org/incus/docs/main/requirements/>, retrieved 2026-12-23.
+9. OpenNebula, *Discover OpenNebula*. <https://opennebula.io/discover/>, retrieved 2026-12-23.
+10. OpenStack, *Software*. <https://www.openstack.org/software/>, retrieved 2026-12-23.
+11. OpenTofu, *Getting started*. <https://opentofu.org/docs/intro/>, retrieved 2026-12-23.
+12. Crossplane, *What's Crossplane?*. <https://docs.crossplane.io/latest/whats-crossplane/>, retrieved 2026-12-23.
+13. Cloudpods, repository (README, licence). <https://github.com/yunionio/cloudpods>, retrieved 2026-12-23.
+14. Mist Community Edition, repository (README). <https://github.com/mistio/mist-ce>, retrieved 2026-12-23.
+15. Proxmox VE Administration Guide, *Installing Proxmox VE*. <https://pve.proxmox.com/pve-docs/chapter-pve-installation.html>, retrieved 2026-12-23.
+16. Incus documentation, *Architectures*. <https://linuxcontainers.org/incus/docs/main/architectures/>, retrieved 2026-12-23.
 
 ---
 
@@ -377,8 +431,8 @@ The order is a proposal; there are no dates.
   DNS, export and moving are really missing there (not found in the list of resources on 2026-12-23).
 - OPEN: name and licences of the protocol's repository (proposed: `uflosc/protocol`, specification CC BY 4.0, SDK for
   adapters MIT).
-- OPEN: sections 6 to 8 follow the outline of v0.1 and have to be brought in line with sections 1 to 5 (governance,
-  roadmap); a section on related work is missing.
-- OPEN: comparison with existing software, with sources.
+- OPEN: sections 7 to 9 follow the outline of v0.1 and have to be brought in line with sections 1 to 6 (governance,
+  roadmap).
+- OPEN: try Cloudpods; the licence of CloudMux.
 - OPEN: storage and replication.
 - OPEN: what Apple's licence terms allow for macOS guests.

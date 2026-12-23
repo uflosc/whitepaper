@@ -4,11 +4,11 @@
 #show: uflosc.with(
   title: "uflosc",
   subtitle: [One way to run every machine and every cloud],
-  version: "0.4",
+  version: "0.5",
   date: none,
   status: "Draft",
   stand: "2026-12-23",
-  rev: "b153642",
+  rev: "771450d",
 )
 
 == 1. Summary
@@ -339,11 +339,11 @@ An attacker who controls the running management layer can do what it is allowed 
 the same management layer asks for them. What limits the damage is outside it: narrow rights at the provider, agents that only
 know a fixed list of tasks, and backups that the management layer cannot delete.
 
-One step goes further, and it is proposed here for the hypervisor and for agents on hosts: #strong[they check approvals
-themselves.] People sign risky actions with keys of their own, and a host deletes a disk only if it sees the signatures its
-rules ask for. A management layer that has been taken over could then no longer order this alone. plektaro, the forge of
-falkOSS, follows the same idea for deployments. For a provider\'s cloud this does not work in the same way, since the provider
-only checks its own key. #strong[OPEN:] the decision for this step and its design.
+The goal goes further for the hypervisor and for agents on hosts: #strong[they check approvals themselves.] People sign risky
+actions with keys of their own, and a host deletes a disk only if it sees the signatures its rules ask for. A management layer
+that has been taken over can then no longer order this alone. plektaro, the forge of falkOSS, follows the same idea for
+deployments. For a provider\'s cloud this does not work in the same way, since the provider only checks its own key. The first
+prototype does not include it. #strong[OPEN:] how people keep these keys, and what happens when one is lost.
 
 === 5.5 Who shares a machine
 <55-who-shares-a-machine>
@@ -371,19 +371,68 @@ reviewed, uflosc should not be used for it.
   , kind: table
   )
 
-== 6. Licences and governance
-<6-licences-and-governance>
+== 6. Related work
+<6-related-work>
+Much of what uflosc needs has been done before, separately and often well. This section says what exists, what uflosc learns
+from it and where it differs. It rests on the projects\' own documentation, read on 2026-12-23.
+
+#figure(
+  align(center)[#table(
+    columns: 3,
+    align: (auto,auto,auto,),
+    table.header([Project], [What it is], [In relation to uflosc],),
+    table.hline(),
+    [#strong[Proxmox VE];, with Proxmox Datacenter Manager], [a complete platform for virtual machines and containers on one\'s own servers; Datacenter Manager oversees several Proxmox installations \[5\]\[6\]], [the measure for the hypervisor: easy to install, everything in one place. It manages Proxmox systems, not the clouds of other providers. On arm64 it is officially supported on two NVIDIA platforms, elsewhere best effort \[15\]],
+    [#strong[Incus];], [a manager for system containers and virtual machines, from one machine to a cluster, under Apache 2.0 \[7\]], [a model for a small, clear interface, and for many architectures, RISC-V among them \[16\]. Its server needs Linux \[8\]],
+    [#strong[OpenNebula];], [a platform for private clouds that can extend to providers such as AWS and Scaleway \[9\]], [the closest among the classic private clouds; it extends an OpenNebula cloud onto rented machines],
+    [#strong[OpenStack];], [a cloud operating system for the resources of a whole data centre \[10\]], [made for large installations; planned to be reached through an adapter],
+    [#strong[OpenTofu];], [describes infrastructure at many providers in text files and shows a plan before it changes anything \[11\]], [the plan before the change is an idea uflosc takes over. The descriptions use each provider\'s own kinds of resources],
+    [#strong[Crossplane];], [a framework, based on Kubernetes, for building control planes; it corrects differences from the desired state by itself \[12\]], [the desired state as the centre. uflosc asks before it corrects, and needs no Kubernetes],
+    [#strong[Cloudpods];], [“a cloud on clouds”: one interface for its own KVM machines, bare metal, VMware, Proxmox VE and many public clouds, under Apache 2.0 \[13\]], [the closest to uflosc, see below],
+    [#strong[SECA];], [a specification for the interfaces of European clouds \[3\]], [see section 3.6],
+  )]
+  , kind: table
+  )
+
+=== 6.1 The closest: Cloudpods
+<61-the-closest-cloudpods>
+Cloudpods already does a good part of what section 3 describes. It manages one\'s own servers and accounts at AWS, Azure,
+Google Cloud and many other providers, hides their differences and offers one interface for all of them \[13\]. This shows that
+the approach works, and it would be wrong to present it as new.
+
+uflosc sets out to add what the description of Cloudpods does not name:
+
+- #strong[An open protocol with a conformance test];, which providers can support themselves, instead of one program that knows all
+  the others.
+- #strong[Moving as a central function];, with a check, a plan and a way back.
+- #strong[Machines that keep their own system];, such as a Mac mini with an agent.
+- #strong[Approvals that hosts check themselves] (section 5.4).
+
+#strong[OPEN:] a trial of Cloudpods, to confirm these differences in use, and whether its
+library for other clouds, CloudMux, can help in building adapters.
+
+=== 6.2 What happens when the owner changes
+<62-what-happens-when-the-owner-changes>
+Mist was another open platform for many clouds, with a free community edition and a paid enterprise edition. In December 2023
+Dell Technologies acquired the company behind it. Since then, according to the project itself, the enterprise edition is no
+longer available and the community edition has not been maintained, apart from some security fixes by the community \[14\].
+
+The code stayed free, but the work on it stopped. This is why the home of uflosc matters as much as its licence: one edition,
+an owner that does not sell it, and a protocol that others can carry on (sections 3.6 and 7).
+
+== 7. Licences and governance
+<7-licences-and-governance>
 uflosc is free software under AGPL-3.0-or-later, published by falkOSS -- everything included, no telemetry. There is one
 edition: a provider runs the same software as everyone else.
 
-== 7. The name
-<7-the-name>
+== 8. The name
+<8-the-name>
 #emph[uflosc] stands for #strong[U];niversal #strong[F];ree #strong[L];ibre #strong[O];pen #strong[S];ource #strong[C];loud, spoken “you-flosk”. #emph[Universal] is
 the promise: the same cloud on any hardware, so that moving from one provider to another stays easy. The command is
 `ufl`.
 
-== 8. Roadmap
-<8-roadmap>
+== 9. Roadmap
+<9-roadmap>
 + #strong[Prototype:] two machines, three virtual machines, one private network, one move with data.
 + #strong[Move between clouds:] export an environment and import it into a separate installation.
 + #strong[Designer:] the environment as a picture that can be edited.
@@ -397,3 +446,15 @@ The order is a proposal; there are no dates.
 + Amazon Web Services, #emph[VM Import/Export -- Considerations for instance export];. #link("https://docs.aws.amazon.com/vm-import/latest/userguide/vmexport-limits.html");, retrieved 2026-12-23.
 + SECA -- Sovereign European Cloud API, repository of the specification (README, licence). #link("https://github.com/eu-sovereign-cloud/spec");, retrieved 2026-12-23.
 + Asahi Linux, #emph[Linux on Apple Silicon] and its feature support. #link("https://asahilinux.org");, retrieved 2026-12-23.
++ Proxmox, #emph[Proxmox Virtual Environment -- Overview];. #link("https://www.proxmox.com/en/products/proxmox-virtual-environment/overview");, retrieved 2026-12-23.
++ Proxmox, #emph[Proxmox Datacenter Manager -- Introduction];. #link("https://pdm.proxmox.com/docs/introduction.html");, retrieved 2026-12-23.
++ Incus, repository (README). #link("https://github.com/lxc/incus");, retrieved 2026-12-23.
++ Incus documentation, #emph[Requirements];. #link("https://linuxcontainers.org/incus/docs/main/requirements/");, retrieved 2026-12-23.
++ OpenNebula, #emph[Discover OpenNebula];. #link("https://opennebula.io/discover/");, retrieved 2026-12-23.
++ OpenStack, #emph[Software];. #link("https://www.openstack.org/software/");, retrieved 2026-12-23.
++ OpenTofu, #emph[Getting started];. #link("https://opentofu.org/docs/intro/");, retrieved 2026-12-23.
++ Crossplane, #emph[What\'s Crossplane?];. #link("https://docs.crossplane.io/latest/whats-crossplane/");, retrieved 2026-12-23.
++ Cloudpods, repository (README, licence). #link("https://github.com/yunionio/cloudpods");, retrieved 2026-12-23.
++ Mist Community Edition, repository (README). #link("https://github.com/mistio/mist-ce");, retrieved 2026-12-23.
++ Proxmox VE Administration Guide, #emph[Installing Proxmox VE];. #link("https://pve.proxmox.com/pve-docs/chapter-pve-installation.html");, retrieved 2026-12-23.
++ Incus documentation, #emph[Architectures];. #link("https://linuxcontainers.org/incus/docs/main/architectures/");, retrieved 2026-12-23.
