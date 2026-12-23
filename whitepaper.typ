@@ -4,11 +4,11 @@
 #show: uflosc.with(
   title: "uflosc",
   subtitle: [One way to run every machine and every cloud],
-  version: "0.8",
+  version: "0.9",
   date: none,
   status: "Draft",
   stand: "2026-12-23",
-  rev: "f285ae2",
+  rev: "897816c",
 )
 
 == 1. Summary
@@ -268,9 +268,15 @@ between the machines, built on WireGuard, with the virtual networks of the descr
 out keys and addresses, but the traffic goes directly between the machines where possible. It continues when the management
 layer is away.
 
-Two cases need more than that. Machines behind home routers often cannot reach each other directly and need a relay, which
-passes on encrypted data it cannot read. And a provider\'s own networks can be used within that provider, with a gateway to
-the rest. #strong[OPEN:] the relay, the gateway, and the way into the network for macOS guests.
+Two cases need more than that. The first is machines behind home routers, which often cannot reach each other directly. They
+need a relay, which passes on encrypted data it cannot read. Every installation of uflosc brings its own: it runs with the
+management layer, which agents have to reach anyway, or on another machine of the same cloud. There is no central relay at
+falkOSS, so no installation depends on falkOSS, and falkOSS does not learn which machines talk to each other. Connections
+through the relay stop when its machine is down; direct ones do not. Whoever runs
+everything at home without an address that can be reached from outside needs a small rented machine for it.
+
+The second case is a provider\'s own networks: they can be used within that provider, with a gateway to the rest. #strong[OPEN:] the
+technique of the relay, the gateway, and the way into the network for macOS guests.
 
 === 4.7 A move, step by step
 <47-a-move-step-by-step>
