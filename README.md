@@ -4,7 +4,7 @@ The whitepaper of **uflosc** – one way to run every machine and every cloud. A
 
 | File | Content | Status |
 |---|---|---|
-| [whitepaper.md](whitepaper.md) | the whitepaper – the only source | v0.9, draft |
+| [whitepaper.md](whitepaper.md) | the whitepaper – the only source | v0.10, draft |
 | [whitepaper.pdf](whitepaper.pdf) | set with Typst from the Markdown | generated |
 
 ## Building

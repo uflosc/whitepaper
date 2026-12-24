@@ -4,11 +4,11 @@
 #show: uflosc.with(
   title: "uflosc",
   subtitle: [One way to run every machine and every cloud],
-  version: "0.9",
+  version: "0.1",
   date: none,
   status: "Draft",
-  stand: "2026-12-23",
-  rev: "897816c",
+  stand: "2026-12-24",
+  rev: "f7e5abf",
 )
 
 == 1. Summary
@@ -34,9 +34,12 @@ out.
 All connections are to speak one open protocol, the #strong[uflosc protocol];. Adapters make it useful before any provider
 supports it; a provider that speaks it needs no adapter.
 
-uflosc is at its beginning. A first management layer exists, with a visual designer and an agent for virtual machines; it
-plans machines and networks but does not start them yet. The hypervisor, the adapters, moving and the protocol described
-here are planned.
+The cloud comes first. Later the same description is to cover the network around the machines as well: router, separate
+networks, sensors and cameras at home or in an office (section 3.7).
+
+uflosc is at its beginning. A first management layer exists, with a visual designer. It makes and starts virtual machines, on a
+hypervisor of its own or through an agent on an existing system, and connects them in private networks. This has been tried on
+a few machines and is not ready for daily use. The adapters, moving and the protocol described here are planned.
 
 uflosc is published by falkOSS under the AGPL-3.0-or-later: one edition, everything included, no telemetry.
 
@@ -83,7 +86,7 @@ that carries it out.
     [#strong[What it is];], [uflosc as the system of the machine], [a program on an existing system], [a translator to another cloud\'s interface],
     [#strong[For];], [dedicated servers, mini PCs], [a Mac mini, a Linux server, a virtual machine], [IONOS, AWS, Google Cloud, Azure and others],
     [#strong[Needs];], [the whole machine], [the right to install a program], [a key for the provider\'s interface],
-    [#strong[Hardware];], [planned: x86-64, arm64, RISC-V], [what the system runs on], [the provider\'s],
+    [#strong[Hardware];], [x86-64 (runs); arm64 and RISC-V (required, in preparation)], [what the system runs on], [the provider\'s],
   )]
   , kind: table
   )
@@ -168,6 +171,34 @@ The same has to hold for falkOSS. Changes to the uflosc protocol are to be discu
 to hold a majority over it, and it is not for sale. In the long run falkOSS aims for a foundation of its own, which would then
 be the home of uflosc and its protocol. If there is an independent body that can protect them better, they can pass to it.
 
+=== 3.7 Later: the network at home
+<37-later-the-network-at-home>
+Whoever runs machines at home or in a small office also runs a network there: a router, Wi-Fi, a printer, cameras, sensors,
+a heating control. Systems such as UniFi show how convenient it is to see all of it in one place. uflosc is to offer this too,
+as free software and for devices of different makers. #strong[This is a goal for later and none of it is built; the cloud comes
+first.]
+
+- #strong[uflosc as the router.] A machine with uflosc connects the home to the internet and keeps its networks apart, for example
+  one for people, one for guests and one for devices that should not reach the others. The system is the one the hypervisor uses,
+  NixOS, so there is one interface and one way to update and to go back. It can run next to virtual machines or on a small computer
+  of its own.
+- #strong[Wi-Fi and existing devices through adapters.] Access points with OpenWrt or from UniFi keep their own system. An adapter
+  gives them the names, passwords and networks of the description.
+- #strong[Sensors through the agent.] A sensor on the pins of a Raspberry Pi, for example, is read by the agent there, and its values
+  appear in the management layer. At first the agent only reads. Switching something is an order, and for orders the fixed list of
+  tasks applies (section 4.3).
+- #strong[Smart home and cameras with what exists.] Programs such as Home Assistant and Frigate already know a great many devices. uflosc
+  does not write them again; it runs them as virtual machines and keeps the devices in a network of their own.
+
+In the protocol all of this belongs to the optional level (section 3.4): a cloud provider does not need to know what a sensor
+is.
+
+A home is also more private than a server. Pictures of cameras and values of sensors stay in the user\'s own installation, and
+nothing in it needs a service of falkOSS. A router faces the internet directly, and a mistake in it exposes everything
+behind it. uflosc should therefore first be used behind an existing router, and take its place only after an independent review.
+
+#strong[OPEN:] which small computers are suitable, the Raspberry Pi 5 among them; how long values of sensors are kept.
+
 == 4. How it works
 <4-how-it-works>
 === 4.1 The parts
@@ -190,10 +221,10 @@ be the home of uflosc and its protocol. If there is an independent body that can
     align: (auto,auto,auto,),
     table.header([Part], [Task], [State],),
     table.hline(),
-    [#strong[Management layer];], [holds the description, plans, gives orders, asks people], [a first version exists: it plans, but starts nothing yet],
+    [#strong[Management layer];], [holds the description, plans, gives orders, asks people], [a first version exists: it plans, and has machines made, started and stopped],
     [#strong[Agent in a virtual machine];], [makes the machine known and applies its settings], [exists, for SSH keys],
-    [#strong[Agent on a host];], [runs virtual machines on an existing system], [planned, first with omaflake],
-    [#strong[Hypervisor];], [is the system of a bare machine and runs virtual machines], [planned],
+    [#strong[Agent on a host];], [runs virtual machines on an existing system], [a first version exists, with omaflake; tried on a Mac],
+    [#strong[Hypervisor];], [is the system of a bare machine and runs virtual machines], [a first version runs on one mini PC (x86-64)],
     [#strong[Adapter];], [translates between the uflosc protocol and a provider\'s interface], [planned],
   )]
   , kind: table
@@ -203,8 +234,8 @@ The management layer decides what should be; the connections know how it is done
 whether a virtual machine runs on a mini PC or at a provider. It asks each connection what it can do and gives all of them
 the same kind of order.
 
-Management layer and agents are written in Rust and share code, and the hypervisor is planned the same way. Each is a single program that
-needs no runtime environment and, so far, no database. This keeps an agent small enough for any machine and lets the
+Management layer and agents are written in Rust and share code; on the hypervisor the same agent runs the virtual machines itself. Each
+is a single program that needs no runtime environment and, so far, no database. This keeps an agent small enough for any machine and lets the
 management layer run on a small rented one. It also lets uflosc use the signatures and the journal of kernoid, another falkOSS
 project, directly.
 
@@ -220,8 +251,8 @@ report it regularly. If the two differ and uflosc did not cause it, it reports t
 
 === 4.3 Connecting a machine
 <43-connecting-a-machine>
-A machine joins with an #strong[invite];, one line that is copied into it. This part exists for virtual machines, and hosts are to
-join in the same way:
+A machine joins with an #strong[invite];, one line that is copied into it. Virtual machines
+and hosts join in the same way:
 
 + The management layer issues an invite. It names the cloud and holds a secret, works once and expires after an hour unless
   set otherwise.
@@ -244,12 +275,23 @@ it later.
 
 It is built on two things that exist: KVM, the virtualisation of the Linux kernel, and NixOS as the system around it. NixOS is
 itself built from a description, as an environment in uflosc is: the whole system can be updated in one step and set back to
-the state before. omaflake, which runs the virtual machines of the prototype, builds on it too. Whoever installs uflosc does
-not need to know NixOS: the installer asks a few questions, and everything else happens in uflosc.
+the state before. omaflake, which runs the virtual machines of the prototype, builds on it too. The goal is that
+nobody needs to know NixOS to install uflosc: the installer asks a few questions, and everything else happens in uflosc.
 
-NixOS offers images for x86-64 and arm64 \[19\]. RISC-V is not officially supported there and counts as experimental \[20\], so
-uflosc would have to build and test more itself. This is one reason why RISC-V comes last. #strong[OPEN:] how far KVM on RISC-V
-hardware that can be bought today is ready for daily use.
+A first version exists and runs on one mini PC with an AMD processor. It is installed from a stick, starts its virtual machines
+again after a restart, and goes back to the system before if an update fails. To set it up today, a few lines of Nix are still
+needed. Moving, backups and other hardware are missing.
+
+#strong[Three architectures are required: x86-64, arm64 and RISC-V.] They are at different points:
+
+- #strong[x86-64] runs on real hardware.
+- #strong[arm64] is supported by NixOS with images of its own \[19\]. The code of uflosc provides for it, but it has not been tried.
+- #strong[RISC-V] is in preparation. NixOS does not support it officially and counts it as experimental \[20\], so uflosc has to build and
+  test more itself. Hardware that can do it is on sale: independent reports describe virtual machines with KVM on boards with
+  the SpacemiT K3 \[21\]. In the official Linux kernel its support for PCIe, and with it for NVMe disks, was still in review in
+  December 2026 \[22\].
+
+#strong[OPEN:] how far KVM on RISC-V hardware that can be bought today is ready for daily use.
 
 === 4.5 Adapters
 <45-adapters>
@@ -263,20 +305,21 @@ grown over years, without rebuilding it.
 
 === 4.6 The private network
 <46-the-private-network>
-Virtual machines of one environment should reach each other by name, wherever they run. The plan is an encrypted network
-between the machines, built on WireGuard, with the virtual networks of the description on top. The management layer hands
-out keys and addresses, but the traffic goes directly between the machines where possible. It continues when the management
-layer is away.
+Virtual machines of one environment should reach each other by name, wherever they run. Between hypervisors this exists: an
+encrypted network between the hosts, built on WireGuard, with the virtual networks of the description on top. The management
+layer hands out the addresses and the public keys, but the traffic goes directly between the hosts where possible. It continues when the management
+layer is away. Machines on other systems, such as a Mac, are to follow.
 
 Two cases need more than that. The first is machines behind home routers, which often cannot reach each other directly. They
-need a relay, which passes on encrypted data it cannot read. Every installation of uflosc brings its own: it runs with the
-management layer, which agents have to reach anyway, or on another machine of the same cloud. There is no central relay at
+need a machine in between. Today this is a gateway, a small rented machine of the same cloud that also takes web addresses and
+names of DNS. The connections are encrypted to it and from it, so the gateway itself could read what it passes on. The aim is a
+relay that cannot. Every installation of uflosc brings its own. There is no central relay at
 falkOSS, so no installation depends on falkOSS, and falkOSS does not learn which machines talk to each other. Connections
-through the relay stop when its machine is down; direct ones do not. Whoever runs
+through it stop when its machine is down; direct ones do not. Whoever runs
 everything at home without an address that can be reached from outside needs a small rented machine for it.
 
 The second case is a provider\'s own networks: they can be used within that provider, with a gateway to the rest. #strong[OPEN:] the
-technique of the relay, the gateway, and the way into the network for macOS guests.
+technique of a relay that cannot read, the gateway to a provider\'s networks, and the way into the network for macOS guests.
 
 === 4.7 A move, step by step
 <47-a-move-step-by-step>
@@ -399,7 +442,7 @@ from it and where it differs. It rests on the projects\' own documentation, read
     table.header([Project], [What it is], [In relation to uflosc],),
     table.hline(),
     [#strong[Proxmox VE];, with Proxmox Datacenter Manager], [a complete platform for virtual machines and containers on one\'s own servers; Datacenter Manager oversees several Proxmox installations \[5\]\[6\]], [the measure for the hypervisor: easy to install, everything in one place. It manages Proxmox systems, not the clouds of other providers. On arm64 it is officially supported on two NVIDIA platforms, elsewhere best effort \[15\]],
-    [#strong[Incus];], [a manager for system containers and virtual machines, from one machine to a cluster, under Apache 2.0 \[7\]], [a model for a small, clear interface, and for many architectures, RISC-V among them \[16\]. Its server needs Linux \[8\]],
+    [#strong[Incus];], [a manager for system containers and virtual machines, from one machine to a cluster, under Apache 2.0 \[7\]], [a model for a small, clear interface, and for many architectures. It also runs on RISC-V, but its documentation does not list RISC-V among the hosts for virtual machines \[16\]. Its server needs Linux \[8\]],
     [#strong[OpenNebula];], [a platform for private clouds that can extend to providers such as AWS and Scaleway \[9\]], [the closest among the classic private clouds; it extends an OpenNebula cloud onto rented machines],
     [#strong[OpenStack];], [a cloud operating system for the resources of a whole data centre \[10\]], [made for large installations; planned to be reached through an adapter],
     [#strong[OpenTofu];], [describes infrastructure at many providers in text files and shows a plan before it changes anything \[11\]], [the plan before the change is an idea uflosc takes over. The descriptions use each provider\'s own kinds of resources],
@@ -487,7 +530,8 @@ after that, together with IONOS.
 + #strong[Prototype.] Two machines with omaflake and an agent on each host, three virtual machines, one private network, one move
   with data.
 + #strong[Hypervisor.] uflosc runs directly on a server, with the management layer on the same machine if wanted: first x86-64,
-  then arm64, later RISC-V.
+  then arm64 and RISC-V. All three are required; RISC-V is prepared in emulation until suitable hardware is ready. Begun: it runs
+  on one x86-64 machine.
 + #strong[falkOSS runs on it.] The services of falkOSS move to its own uflosc cloud, one after the other, beginning with those that
   may fail. Backups and a tested way back come first.
 + #strong[IONOS.] The first adapter: at first it only reads, then it manages. falkOSS\'s own machines and its account at IONOS
@@ -496,6 +540,8 @@ after that, together with IONOS.
 + #strong[Protocol 1.0.] A second adapter, for another European provider or for SECA, shows whether the protocol holds beyond one cloud. Then
   it is fixed, together with its conformance test.
 + #strong[Providers.] Separation of customers who do not trust each other, limits for each of them, and an independent review.
++ #strong[The network at home.] uflosc as a router with separate networks, then sensors, Wi-Fi through adapters, smart home and cameras
+  (section 3.7). Separate networks and firewall rules come earlier, because the cloud needs them too.
 
 The protocol grows from the first step on and is published as a draft along the way. Step 3 decides whether uflosc is good
 enough: software that falkOSS does not trust with its own services is not ready for others. There are no dates.
@@ -522,3 +568,5 @@ enough: software that falkOSS does not trust with its own services is not ready 
 + Cloudpods, #emph[ocboot];, repository of the installer (README, in Chinese). #link("https://github.com/yunionio/ocboot");, retrieved 2026-12-23.
 + NixOS, #emph[Download];. #link("https://nixos.org/download/");, retrieved 2026-12-23.
 + NixOS Wiki, #emph[RISC-V];. #link("https://wiki.nixos.org/wiki/RISC-V");, retrieved 2026-12-23.
++ Open RISC-V, #emph[KVM on the SpacemiT K3 Reaches Stock Distros];. #link("https://open-riscv.com/blog/kvm-stock-distros-spacemit-k3-ubuntu-fedora.html");, retrieved 2026-12-24.
++ SpacemiT, #emph[Upstream Status];, wiki of its Linux repository. #link("https://github.com/spacemit-com/linux/wiki");, retrieved 2026-12-24.
