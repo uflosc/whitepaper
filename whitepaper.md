@@ -272,8 +272,8 @@ changes that; it can only make it easy to choose hardware whose owner one trusts
 A small association rents next to nothing. On a shelf in the club room there is a quiet little computer that does not
 need more power than a lamp. On it runs what the association needs: the web site, the mail, the calendar, the photos
 of the summer party. Only the front door stands elsewhere, a tiny rented machine through which the internet finds its
-way in. It passes everything on and cannot read it. One evening it was installed from a stick, by someone who is no
-expert. A copy lies, encrypted, with a friendly association in the next town, and theirs lies here.
+way in. It passes everything on and cannot read it. One evening the computer was set up from a stick, by someone who
+is no expert. A copy lies, encrypted, with a friendly association in the next town, and theirs lies here.
 
 The association grows, and the shelf becomes too small. Someone opens the plan, chooses a provider in the region, reads
 what will happen, and agrees. The next morning everything is there. No member has noticed anything, except that it has
