@@ -219,8 +219,8 @@ For the rest there are neighbours, published by falkOSS as well, and it is clear
   calendars and files. uflosc can provide the machines for it. The machines do not need it in order to run. People can
   sign in to uflosc with their kernoid account, and if kernoid is ever down, uflosc can still be operated at the
   computer it runs on.
-- **[plektaro](https://plektaro.org) runs on top as well.** It is a home for source code and for other works that
-  several people create.
+- **[plektaro](https://github.com/plektaro/plektaro) runs on top as well.** It is a home for source code and for other
+  works that several people create.
 - **[omaflake](https://omaflake.app) stands beside it.** It runs virtual machines on the computer one has at hand, a
   Mac included, and needs no uflosc for that. Where uflosc is present, it can include these machines. They are then a
   third source, beside its own system on bare hardware and the machines rented from a provider. plektaro is meant to
