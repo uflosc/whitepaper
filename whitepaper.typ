@@ -8,7 +8,7 @@
   date: none,
   status: "Draft",
   stand: "2026-12-30",
-  rev: "6192381",
+  rev: "cc74184",
 )
 
 #emph[This paper says why uflosc exists and what it wants to become. What it can do today is in the
@@ -205,6 +205,19 @@ break the circle, since uflosc is useful even if no provider lifts a finger.
 
 What may call itself compatible is to be decided by a public test and not by a friendship, and the test applies to
 falkOSS\'s own software, too. Changes are discussed in public, and no provider is to have a majority, falkOSS included.
+
+=== One layer, not everything
+<one-layer-not-everything>
+In everyday speech, “cloud” means two things: the machines, and what people do on them. uflosc takes care of the
+first, of machines, networks, disks and names. A mail server or a calendar is, to uflosc, something that runs on a
+machine.
+
+For the rest there are neighbours, published by falkOSS as well. #link("https://kernoid.org")[kernoid] is the foundation for
+what concerns people: accounts, mail, calendars and files. It can run on machines that uflosc looks after, or on any
+others, and it is how people sign in to uflosc. #link("https://omaflake.app")[omaflake] runs virtual machines on one\'s own
+computer, a Mac included. It is useful alone, and where it is present, uflosc can work with it.
+
+They are meant to fit together without being welded together. Whoever wants different mail runs different mail.
 
 === Ask, do not surprise
 <ask-do-not-surprise>

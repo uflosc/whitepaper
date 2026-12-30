@@ -207,6 +207,19 @@ break the circle, since uflosc is useful even if no provider lifts a finger.
 What may call itself compatible is to be decided by a public test and not by a friendship, and the test applies to
 falkOSS's own software, too. Changes are discussed in public, and no provider is to have a majority, falkOSS included.
 
+### One layer, not everything
+
+In everyday speech, “cloud” means two things: the machines, and what people do on them. uflosc takes care of the
+first, of machines, networks, disks and names. A mail server or a calendar is, to uflosc, something that runs on a
+machine.
+
+For the rest there are neighbours, published by falkOSS as well. [kernoid](https://kernoid.org) is the foundation for
+what concerns people: accounts, mail, calendars and files. It can run on machines that uflosc looks after, or on any
+others, and it is how people sign in to uflosc. [omaflake](https://omaflake.app) runs virtual machines on one's own
+computer, a Mac included. It is useful alone, and where it is present, uflosc can work with it.
+
+They are meant to fit together without being welded together. Whoever wants different mail runs different mail.
+
 ### Ask, do not surprise
 
 A tool that controls every machine is powerful, and therefore it has to behave well:
