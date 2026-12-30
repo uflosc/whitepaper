@@ -8,7 +8,7 @@
   date: none,
   status: "Draft",
   stand: "2026-12-30",
-  rev: "0089395",
+  rev: "450a2be",
 )
 
 #emph[This paper says why uflosc exists and what it wants to become. What it can do today is in the
@@ -321,13 +321,14 @@ service has to share the improvements. The common language is meant to be freer 
 and the tools for interpreters under MIT, so that any provider can take part, with whatever licence they use themselves.
 
 There is one edition. The household and the provider with ten thousand customers get the same, with every function.
-Money is to be earned with work, by operating, helping and building, and not by unlocking something that is already
+Anybody may earn money with it, by operating, helping and building, and not by unlocking something that is already
 there. There is no telemetry, since a tool with a view into every machine has no business telling anybody about it.
 
-A free licence alone does not suffice, as the example of Mist shows: the code remained free, and the work on it stopped.
-It also depends on who looks after it. falkOSS is a non-profit company in formation, and in the long run the software
-and its language are to belong to a foundation that cannot sell them. Should there be an independent body one day that
-can protect them better, they can pass to it.
+A free licence alone does not suffice, as the example of Mist shows: the code remained free, and the work on it
+stopped. It also depends on who looks after it. #link("https://falkoss.org")[falkOSS] is being founded to work for the common
+good and measures itself against its #link("https://github.com/falkoss/manifesto")[manifesto];. In the long run it is to
+belong to a foundation, which has no owners who could sell it. And should there be an independent body one day that
+can protect the common language better, the language can pass to it.
 
 And because so much would depend on it, trust has to be earned before it is asked for. A cloud for strangers who share a
 machine, a router that stands between a home and the internet: such things belong into use only after independent
