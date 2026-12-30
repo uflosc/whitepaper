@@ -81,16 +81,17 @@ is being able to have two.
 ## 2. How it came to this
 
 The dream is older than the internet. In 1961, at the hundredth anniversary of the Massachusetts Institute of
-Technology, the computer scientist John McCarthy said that computing "may someday be organized as a public utility" [6].
-He was thinking of something like electricity: it comes out of the wall, one pays for what one uses, and one does not
-need a power station in the garden.
+Technology, the computer scientist John McCarthy said that computing "may someday be organized as a public utility"
+[6]. He compared it with the telephone network. Electricity is a good picture, too: it comes out of the wall, one pays
+for what one uses, and one does not need a power station in the garden.
 
 Forty-five years later it came true. In 2006 Amazon began to rent out storage and computers over the internet [7]. A
 student could suddenly use the same technology as a corporation. It is hard to overstate how much was built because of
 that.
 
-One part of the comparison was lost on the way, however. With electricity, the socket is standardised. Whoever changes
-the supplier does not have to rewire the house and buy new lamps. The cloud became a utility without a common socket.
+One part of the comparison was lost on the way, however. With electricity, the socket is the same throughout a
+country. Whoever changes the supplier does not have to rewire the house and buy new lamps. The cloud became a utility
+without a common socket.
 
 There have been attempts to change this:
 
@@ -100,11 +101,15 @@ There have been attempts to change this:
 - **Speaking the language of the leader.** Eucalyptus rebuilt Amazon's interface as free software, so that the same
   tools would work in one's own house. The company behind it was bought in 2014, and its successor stopped development
   in 2017 [9].
-- **Making a law.** In the European Union, the Data Act has applied since September 2025 [10]. Contracts have to allow a
-  change of provider, and from 12 January 2027 no charges may be made for it [11]. But the law gives the right and not
-  the means: providers have to support a move with reasonable measures, but need not develop new technology for it [12].
+- **Packing everything the same way.** In 2014 Google released Kubernetes as free software [10]. It runs programs in
+  containers, in the same way at almost every provider, and comes closest to a common socket so far. But it begins one
+  floor higher. It takes for granted the machines, networks and disks underneath, and that somebody has the time to
+  learn and look after it.
+- **Making a law.** In the European Union, the Data Act has applied since September 2025 [11]. Contracts have to allow a
+  change of provider, and from 12 January 2027 no charges may be made for it [12]. But the law gives the right and not
+  the means: providers have to support a move with reasonable measures, but need not develop new technology for it [13].
   In June 2026 the European Commission proposed a further law, with graded requirements for how independent a cloud for
-  public bodies has to be [13].
+  public bodies has to be [14].
 
 The will is there, then, and part of the law as well. What is missing is a tool that turns the right to leave into
 something one can do on a Tuesday afternoon.
@@ -118,32 +123,32 @@ computing power on five continents tomorrow will find it there. uflosc does not 
 wants to make them a choice that can be reversed.
 
 **Proxmox VE** is, for many, the first step to machines of their own: open-source software that joins virtual machines,
-containers, storage and networks in one interface [14]. It sets the standard for how simple this can be. Its Datacenter
-Manager oversees many installations at once, as long as they are Proxmox [15]; accounts at other providers are not among
+containers, storage and networks in one interface [15]. It sets the standard for how simple this can be. Its Datacenter
+Manager oversees many installations at once, as long as they are Proxmox [16]; accounts at other providers are not among
 what it manages. The packages recommended for serious use come with a paid subscription, while the documentation advises
-against the free ones on production servers [16].
+against the free ones on production servers [17].
 
 **Incus** manages containers and virtual machines, from a single computer to a full rack, with one clear interface, and
-is carried on by its community [17]. It looks after what runs on its own machines.
+is carried on by its community [18]. It looks after what runs on its own machines.
 
 **OpenStack** and **OpenNebula** build private clouds. OpenStack calls itself an operating system for large pools of
-resources [18], and its own guide makes plain that even the smallest installation, two computers, is meant for learning
-and not for operation [19]. OpenNebula can extend a cloud to rented machines at providers such as AWS and Scaleway [20].
+resources [19], and its own guide makes plain that even the smallest installation, two computers, is meant for learning
+and not for operation [20]. OpenNebula can extend a cloud to rented machines at providers such as AWS and Scaleway [21].
 Both are made for organisations that run a cloud as a task of its own.
 
-**OpenTofu** describes machines at almost any provider in text files and shows a plan before it changes anything [21].
+**OpenTofu** describes machines at almost any provider in text files and shows a plan before it changes anything [22].
 That is one of the best ideas in this field, and uflosc takes it over. But the text speaks each provider's language. A
 description written for one cloud does not fit the next. **Crossplane** goes in a similar direction and corrects
-deviations by itself; it is built on Kubernetes, a system one has to master first [22].
+deviations by itself; it is built on Kubernetes, a system one has to master first [23].
 
 **Cloudpods** comes closest. "A cloud on clouds" is what it calls itself: one interface for one's own machines and for a
-long list of public clouds, as free software [23]. It proves that the approach works. The clouds it lists are mainly
-American and Chinese; no European provider is among them [23]. It needs Kubernetes underneath [24] and a computer with
-at least four cores and 8 GB of memory [25], and it is itself the bridge between the clouds, rather than a language that
+long list of public clouds, as free software [24]. It proves that the approach works. The clouds it lists are mainly
+American and Chinese; no European provider is among them [24]. It needs Kubernetes underneath [25] and a computer with
+at least four cores and 8 GB of memory [26], and it is itself the bridge between the clouds, rather than a language that
 providers could learn to speak.
 
 **SECA**, the Sovereign European Cloud API, is meant to be that language. It is an open description of how clouds are
-controlled, sponsored by the European providers Aruba and IONOS [26]. That is good news, and uflosc wants to understand
+controlled, sponsored by the European providers Aruba and IONOS [27]. That is good news, and uflosc wants to understand
 it. It speaks to providers. The computer under the desk does not appear in it, nor does the family or the association
 that wants to run something itself.
 
@@ -153,10 +158,10 @@ There is one more lesson, and it is not about technology.
 
 *Mist* was an open platform for many clouds. In December 2023 Dell bought the company. According to the project itself,
 the paid edition has since been discontinued and the free one has not been maintained, apart from a few security fixes
-from the community [27]. *Terraform*, a widely used tool for describing infrastructure, received a licence in August
-2023 that is no longer free; the community had to carry it on under a new name, as OpenTofu [28]. *VMware*, for many
+from the community [28]. *Terraform*, a widely used tool for describing infrastructure, received a licence in August
+2023 that is no longer free; the community had to carry it on under a new name, as OpenTofu [29]. *VMware*, for many
 years the foundation of company data centres, went to Broadcom. An association of European cloud providers speaks of
-price increases for its members of 800 to 1,500 percent; Broadcom firmly rejects the accusations [29].
+price increases for its members of 800 to 1,500 percent; Broadcom firmly rejects the accusations [30].
 
 Whoever chooses a foundation for their machines therefore does not only choose software. They choose who will own it in
 ten years.
@@ -342,50 +347,52 @@ Web pages retrieved on 2026-12-30.
 
 [9] Wikipedia, *Eucalyptus (software)*. <https://en.wikipedia.org/wiki/Eucalyptus_(software)>
 
-[10] European Commission, *Data Act*. <https://digital-strategy.ec.europa.eu/en/policies/data-act>
+[10] Kubernetes, documentation, overview. <https://kubernetes.io/docs/concepts/overview/>
 
-[11] European Commission, *Data Act explained*.
+[11] European Commission, *Data Act*. <https://digital-strategy.ec.europa.eu/en/policies/data-act>
+
+[12] European Commission, *Data Act explained*.
 <https://digital-strategy.ec.europa.eu/en/factpages/data-act-explained>
 
-[12] Regulation (EU) 2023/2854 (Data Act), Article 30, in the reprint at
+[13] Regulation (EU) 2023/2854 (Data Act), Article 30, in the reprint at
 <https://www.eu-data-act.com/Data_Act_Article_30.html>
 
-[13] Lawfare, *The EU Cloud and AI Development Act*, 2026.
+[14] Lawfare, *The EU Cloud and AI Development Act*, 2026.
 <https://www.lawfaremedia.org/article/the-eu-cloud-and-ai-development-act>
 
-[14] Proxmox, *Proxmox Virtual Environment – Overview*.
+[15] Proxmox, *Proxmox Virtual Environment – Overview*.
 <https://www.proxmox.com/en/products/proxmox-virtual-environment/overview>
 
-[15] Proxmox Datacenter Manager, documentation, introduction. <https://pdm.proxmox.com/docs/introduction.html>
+[16] Proxmox Datacenter Manager, documentation, introduction. <https://pdm.proxmox.com/docs/introduction.html>
 
-[16] Proxmox VE Administration Guide, package repositories.
+[17] Proxmox VE Administration Guide, package repositories.
 <https://pve.proxmox.com/pve-docs/chapter-sysadmin.html>
 
-[17] Incus, README. <https://github.com/lxc/incus>
+[18] Incus, README. <https://github.com/lxc/incus>
 
-[18] OpenStack, *Software*. <https://www.openstack.org/software/>
+[19] OpenStack, *Software*. <https://www.openstack.org/software/>
 
-[19] OpenStack, installation guide, overview. <https://docs.openstack.org/install-guide/overview.html>
+[20] OpenStack, installation guide, overview. <https://docs.openstack.org/install-guide/overview.html>
 
-[20] OpenNebula, *Discover OpenNebula*. <https://opennebula.io/discover/>
+[21] OpenNebula, *Discover OpenNebula*. <https://opennebula.io/discover/>
 
-[21] OpenTofu, documentation, introduction. <https://opentofu.org/docs/intro/>
+[22] OpenTofu, documentation, introduction. <https://opentofu.org/docs/intro/>
 
-[22] Crossplane, documentation, *What's Crossplane?*. <https://docs.crossplane.io/latest/whats-crossplane/>
+[23] Crossplane, documentation, *What's Crossplane?*. <https://docs.crossplane.io/latest/whats-crossplane/>
 
-[23] Cloudpods, README. <https://github.com/yunionio/cloudpods>
+[24] Cloudpods, README. <https://github.com/yunionio/cloudpods>
 
-[24] Cloudpods, website. <https://www.cloudpods.org/en>
+[25] Cloudpods, website. <https://www.cloudpods.org/en>
 
-[25] Cloudpods, installer *ocboot*, README (in Chinese). <https://github.com/yunionio/ocboot>
+[26] Cloudpods, installer *ocboot*, README (in Chinese). <https://github.com/yunionio/ocboot>
 
-[26] SECA – Sovereign European Cloud API, specification, README. <https://github.com/eu-sovereign-cloud/spec>
+[27] SECA – Sovereign European Cloud API, specification, README. <https://github.com/eu-sovereign-cloud/spec>
 
-[27] Mist Community Edition, README. <https://github.com/mistio/mist-ce>
+[28] Mist Community Edition, README. <https://github.com/mistio/mist-ce>
 
-[28] OpenTofu, *Manifesto*. <https://opentofu.org/manifesto/>
+[29] OpenTofu, *Manifesto*. <https://opentofu.org/manifesto/>
 
-[29] heise online on the lawsuit of the association CISPE, July 2025. <https://heise.de/-10499054>
+[30] heise online on the lawsuit of the association CISPE, July 2025. <https://heise.de/-10499054>
 
 ---
 
@@ -393,7 +400,7 @@ Web pages retrieved on 2026-12-30.
 
 - OPEN: try Cloudpods, to confirm the differences in use; the text rests on its README, website and installer.
 - OPEN: which providers implement SECA, and whether moving and exporting are part of it.
-- OPEN: the state of the lawsuit against the approval of Broadcom's purchase of VMware, and of the Commission's proposal [13].
+- OPEN: the state of the lawsuit against the approval of Broadcom's purchase of VMware, and of the Commission's proposal [14].
 - OPEN: who pays for independent reviews; the vision depends on them.
 - OPEN: name and licences of the protocol's repository (proposed: `uflosc/protocol`, specification CC BY 4.0, kit for
   adapters MIT).
