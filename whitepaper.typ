@@ -8,7 +8,7 @@
   date: none,
   status: "Draft",
   stand: "2026-12-30",
-  rev: "d30b3a9",
+  rev: "5a63295",
 )
 
 #emph[This paper says why uflosc exists and what it wants to become. What it can do today is in the
@@ -121,35 +121,43 @@ A great deal of what is needed exists, separately and often done very well.
 computing power on five continents tomorrow will find it there. uflosc does not want to talk anyone out of them. It
 wants to make them a choice that can be reversed.
 
+#strong[They reach out themselves];, too. With Azure Arc, Microsoft lets people manage servers in their own building, or at
+another provider, from within Azure \[15\]. The convenience is real. But the machines come under the roof of one
+provider, and whoever wants to leave it has one more thing to untie.
+
 #strong[Proxmox VE] is, for many, the first step to machines of their own: open-source software that joins virtual machines,
-containers, storage and networks in one interface \[15\]. It sets the standard for how simple this can be. Its Datacenter
-Manager oversees many installations at once, as long as they are Proxmox \[16\]; accounts at other providers are not among
+containers, storage and networks in one interface \[16\]. It sets the standard for how simple this can be. Its Datacenter
+Manager oversees many installations at once, as long as they are Proxmox \[17\]; accounts at other providers are not among
 what it manages. The packages recommended for serious use come with a paid subscription, while the documentation advises
-against the free ones on production servers \[17\].
+against the free ones on production servers \[18\].
 
 #strong[Incus] manages containers and virtual machines, from a single computer to a full rack, with one clear interface, and
-is carried on by its community \[18\]. It looks after what runs on its own machines.
+is carried on by its community \[19\]. It looks after what runs on its own machines.
 
 #strong[OpenStack] and #strong[OpenNebula] build private clouds. OpenStack calls itself an operating system for large pools of
-resources \[19\], and its own guide makes plain that even the smallest installation, two computers, is meant for learning
-and not for operation \[20\]. OpenNebula can extend a cloud to rented machines at providers such as AWS and Scaleway \[21\].
+resources \[20\], and its own guide makes plain that even the smallest installation, two computers, is meant for learning
+and not for operation \[21\]. OpenNebula can extend a cloud to rented machines at providers such as AWS and Scaleway \[22\].
 Both are made for organisations that run a cloud as a task of its own.
 
-#strong[OpenTofu] describes machines at almost any provider in text files and shows a plan before it changes anything \[22\].
+#strong[OpenTofu] describes machines at almost any provider in text files and shows a plan before it changes anything \[23\].
 That is one of the best ideas in this field, and uflosc takes it over. But the text speaks each provider\'s language. A
 description written for one cloud does not fit the next. #strong[Crossplane] goes in a similar direction and corrects
-deviations by itself; it is built on Kubernetes, a system one has to master first \[23\].
+deviations by itself; it is built on Kubernetes, a system one has to master first \[24\].
 
 #strong[Cloudpods] comes closest. \"A cloud on clouds\" is what it calls itself: one interface for one\'s own machines and for a
-long list of public clouds, as free software \[24\]. It proves that the approach works. The clouds it lists are mainly
-American and Chinese; no European provider is among them \[24\]. It needs Kubernetes underneath \[25\] and a computer with
-at least four cores and 8 GB of memory \[26\], and it is itself the bridge between the clouds, rather than a language that
+long list of public clouds, as free software \[25\]. It proves that the approach works. The clouds it lists are mainly
+American and Chinese; no European provider is among them \[25\]. It needs Kubernetes underneath \[26\] and a computer with
+at least four cores and 8 GB of memory \[27\], and it is itself the bridge between the clouds, rather than a language that
 providers could learn to speak.
 
 #strong[SECA];, the Sovereign European Cloud API, is meant to be that language. It is an open description of how clouds are
-controlled, sponsored by the European providers Aruba and IONOS \[27\]. That is good news, and uflosc wants to understand
+controlled, sponsored by the European providers Aruba and IONOS \[28\]. That is good news, and uflosc wants to understand
 it. It speaks to providers. The computer under the desk does not appear in it, nor does the family or the association
 that wants to run something itself.
+
+Each of them holds a piece. What we have not found is all of it together: small enough for a shelf, open to the
+machines one has and to the providers one rents from, European ones included, and made so that moving is an everyday
+matter.
 
 === What happens when the owner changes
 <what-happens-when-the-owner-changes>
@@ -157,10 +165,10 @@ There is one more lesson, and it is not about technology.
 
 #emph[Mist] was an open platform for many clouds. In December 2023 Dell bought the company. According to the project itself,
 the paid edition has since been discontinued and the free one has not been maintained, apart from a few security fixes
-from the community \[28\]. #emph[Terraform];, a widely used tool for describing infrastructure, received a licence in August
-2023 that is no longer free; the community had to carry it on under a new name, as OpenTofu \[29\]. #emph[VMware];, for many
+from the community \[29\]. #emph[Terraform];, a widely used tool for describing infrastructure, received a licence in August
+2023 that is no longer free; the community had to carry it on under a new name, as OpenTofu \[30\]. #emph[VMware];, for many
 years the foundation of company data centres, went to Broadcom. An association of European cloud providers speaks of
-price increases for its members of 800 to 1,500 percent; Broadcom firmly rejects the accusations \[30\].
+price increases for its members of 800 to 1,500 percent; Broadcom firmly rejects the accusations \[31\].
 
 Whoever chooses a foundation for their machines therefore does not only choose software. They choose who will own it in
 ten years.
@@ -359,36 +367,38 @@ Web pages retrieved on 2026-12-30.
 \[14\] Lawfare, #emph[The EU Cloud and AI Development Act];, 2026.
 #link("https://www.lawfaremedia.org/article/the-eu-cloud-and-ai-development-act")
 
-\[15\] Proxmox, #emph[Proxmox Virtual Environment -- Overview];.
+\[15\] Microsoft, #emph[Azure Arc overview];. #link("https://learn.microsoft.com/en-us/azure/azure-arc/overview")
+
+\[16\] Proxmox, #emph[Proxmox Virtual Environment -- Overview];.
 #link("https://www.proxmox.com/en/products/proxmox-virtual-environment/overview")
 
-\[16\] Proxmox Datacenter Manager, documentation, introduction. #link("https://pdm.proxmox.com/docs/introduction.html")
+\[17\] Proxmox Datacenter Manager, documentation, introduction. #link("https://pdm.proxmox.com/docs/introduction.html")
 
-\[17\] Proxmox VE Administration Guide, package repositories.
+\[18\] Proxmox VE Administration Guide, package repositories.
 #link("https://pve.proxmox.com/pve-docs/chapter-sysadmin.html")
 
-\[18\] Incus, README. #link("https://github.com/lxc/incus")
+\[19\] Incus, README. #link("https://github.com/lxc/incus")
 
-\[19\] OpenStack, #emph[Software];. #link("https://www.openstack.org/software/")
+\[20\] OpenStack, #emph[Software];. #link("https://www.openstack.org/software/")
 
-\[20\] OpenStack, installation guide, overview. #link("https://docs.openstack.org/install-guide/overview.html")
+\[21\] OpenStack, installation guide, overview. #link("https://docs.openstack.org/install-guide/overview.html")
 
-\[21\] OpenNebula, #emph[Discover OpenNebula];. #link("https://opennebula.io/discover/")
+\[22\] OpenNebula, #emph[Discover OpenNebula];. #link("https://opennebula.io/discover/")
 
-\[22\] OpenTofu, documentation, introduction. #link("https://opentofu.org/docs/intro/")
+\[23\] OpenTofu, documentation, introduction. #link("https://opentofu.org/docs/intro/")
 
-\[23\] Crossplane, documentation, #emph[What\'s Crossplane?];. #link("https://docs.crossplane.io/latest/whats-crossplane/")
+\[24\] Crossplane, documentation, #emph[What\'s Crossplane?];. #link("https://docs.crossplane.io/latest/whats-crossplane/")
 
-\[24\] Cloudpods, README. #link("https://github.com/yunionio/cloudpods")
+\[25\] Cloudpods, README. #link("https://github.com/yunionio/cloudpods")
 
-\[25\] Cloudpods, website. #link("https://www.cloudpods.org/en")
+\[26\] Cloudpods, website. #link("https://www.cloudpods.org/en")
 
-\[26\] Cloudpods, installer #emph[ocboot];, README (in Chinese). #link("https://github.com/yunionio/ocboot")
+\[27\] Cloudpods, installer #emph[ocboot];, README (in Chinese). #link("https://github.com/yunionio/ocboot")
 
-\[27\] SECA -- Sovereign European Cloud API, specification, README. #link("https://github.com/eu-sovereign-cloud/spec")
+\[28\] SECA -- Sovereign European Cloud API, specification, README. #link("https://github.com/eu-sovereign-cloud/spec")
 
-\[28\] Mist Community Edition, README. #link("https://github.com/mistio/mist-ce")
+\[29\] Mist Community Edition, README. #link("https://github.com/mistio/mist-ce")
 
-\[29\] OpenTofu, #emph[Manifesto];. #link("https://opentofu.org/manifesto/")
+\[30\] OpenTofu, #emph[Manifesto];. #link("https://opentofu.org/manifesto/")
 
-\[30\] heise online on the lawsuit of the association CISPE, July 2025. #link("https://heise.de/-10499054")
+\[31\] heise online on the lawsuit of the association CISPE, July 2025. #link("https://heise.de/-10499054")
