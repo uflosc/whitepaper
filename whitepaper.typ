@@ -8,7 +8,7 @@
   date: none,
   status: "Draft",
   stand: "2026-12-30",
-  rev: "5a63295",
+  rev: "e3b0a10",
 )
 
 #emph[This paper says why uflosc exists and what it wants to become. What it can do today is in the
@@ -189,7 +189,10 @@ detail that can be changed.
 <every-machine-may-join>
 There are three ways in, because there are three kinds of machines:
 
-- #strong[An empty computer] gets uflosc as its system. A single machine is then already a complete small cloud.
+- #strong[An empty computer] gets uflosc as its system. A single machine is then already a complete small cloud. uflosc
+  does not build this system from nothing. It rests on the virtualisation of Linux and on NixOS, a system that is
+  itself made from a description. The whole system can therefore be renewed in one step, and set back to the state
+  before.
 - #strong[A computer that has a system already];, such as a Mac on a shelf or a server that is in use, gets a small helper
   that connects it.
 - #strong[A cloud that belongs to someone else] is reached through an interpreter that translates the common description into
@@ -206,8 +209,9 @@ years. That is why moving is not an additional function in uflosc, but the centr
 
 A move begins with a comparison: what does this environment need, and what does the new place offer? The answer is a
 plan in plain words. This moves along. This is replaced. This does not exist there. It takes about this long and costs
-about this much. Only when a person has agreed does anything happen, and the old place stays as it was until the new one
-has proven itself.
+about this much. Only when a person has agreed does anything happen, and the old place stays as it was until the new
+one has proven itself. There is an interruption, and there is a point after which new data exists only at the new
+place. From then on, going back is a move of its own. uflosc says so before that point, not after it.
 
 This includes an uncomfortable honesty. Clouds are not all the same, and some of their services exist only once. uflosc
 does not want to forbid them or hide them. It wants to say at the moment of choosing: #emph[this you will not be able to take
@@ -254,8 +258,10 @@ A tool that controls every machine is powerful, and therefore it has to behave w
   the others are not affected.
 - #strong[It limits itself.] One place from which everything can be controlled is also one place to attack. The helpers on
   the machines therefore know only a fixed list of tasks and do not carry out arbitrary commands. For dangerous steps,
-  such as deleting data, the machines are meant to check for themselves whether the right people have signed. Then even
-  a control centre that has been taken over cannot order it alone.
+  such as deleting data, the machines are meant to check for themselves whether the right people have signed. Then
+  even a control centre that has been taken over cannot order it alone. With a rented cloud this does not work,
+  because the provider checks only its own key. There, narrow rights and backups out of reach have to limit the
+  damage.
 
 What uflosc cannot do should be said as well. Whoever owns the hardware can, in the end, look inside. No software
 changes that; it can only make it easy to choose hardware whose owner one trusts, one\'s own included.
