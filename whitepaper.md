@@ -213,10 +213,18 @@ In everyday speech, “cloud” means two things: the machines, and what people 
 first, of machines, networks, disks and names. A mail server or a calendar is, to uflosc, something that runs on a
 machine.
 
-For the rest there are neighbours, published by falkOSS as well. [kernoid](https://kernoid.org) is the foundation for
-what concerns people: accounts, mail, calendars and files. It can run on machines that uflosc looks after, or on any
-others, and it is how people sign in to uflosc. [omaflake](https://omaflake.app) runs virtual machines on one's own
-computer, a Mac included. It is useful alone, and where it is present, uflosc can work with it.
+For the rest there are neighbours, published by falkOSS as well, and it is clear which stands on which:
+
+- **[kernoid](https://kernoid.org) runs on top.** It is the foundation for what concerns people: accounts, mail,
+  calendars and files. uflosc can provide the machines for it. The machines do not need it in order to run. People can
+  sign in to uflosc with their kernoid account, and if kernoid is ever down, uflosc can still be operated at the
+  computer it runs on.
+- **[plektaro](https://plektaro.org) runs on top as well.** It is a home for source code and for other works that
+  several people create.
+- **[omaflake](https://omaflake.app) stands beside it.** It runs virtual machines on the computer one has at hand, a
+  Mac included, and needs no uflosc for that. Where uflosc is present, it can include these machines. They are then a
+  third source, beside its own system on bare hardware and the machines rented from a provider. plektaro is meant to
+  use omaflake directly, too, for the machines that do its automated work.
 
 They are meant to fit together without being welded together. Whoever wants different mail runs different mail.
 
