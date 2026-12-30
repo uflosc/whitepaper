@@ -8,7 +8,7 @@
   date: none,
   status: "Draft",
   stand: "2026-12-30",
-  rev: "b8f7f71",
+  rev: "530dfcb",
 )
 
 #emph[This paper says why uflosc exists and what it wants to become. What it can do today is in the
@@ -41,10 +41,10 @@ The large clouds offer much the same foundation: machines, disks, networks, rule
 own names for these things, its own controls and its own idea of rights. What was built in one has to be built again in
 the next. That is nobody\'s conspiracy. It is simply not in any single provider\'s interest to change it.
 
-How narrow the exit can be shows in small print. Amazon has a service of its own for taking a virtual machine out of its
-cloud. According to its documentation it cannot export a machine that has more than one disk, or more than one network
-connection, or that was made from an image of Amazon\'s marketplace \[1\]. And a machine alone is not yet a home. The
-networks, the rules, the names and the backups have to be rebuilt at the destination by hand.
+How narrow the exit can be shows in small print. Amazon has a service of its own for taking a virtual machine out of
+its cloud. According to its documentation it exports no machine that runs Windows, none whose disks are encrypted, and
+none that was made from an image of Amazon\'s marketplace \[1\]. And a machine alone is not yet a home. The networks, the
+rules, the names and the backups have to be rebuilt at the destination by hand.
 
 So people stay. Not because they are content, but because leaving would be a project, and there is always a more urgent
 one.
@@ -73,6 +73,9 @@ central service vanished from the directory. It took more than fourteen hours un
 Machines could not be started, sign-ins and other services failed along with it \[5\]. Systems of this size fail now and
 then, however good the people are who run them. What makes it a problem for society is how much depends on the same few places, and how
 few people have a second one prepared.
+
+A computer on one\'s own shelf fails too, and probably more often. The answer to a large basket is not a small one. It
+is being able to have two.
 
 == 2. How it came to this
 <2-how-it-came-to-this>
@@ -218,8 +221,8 @@ For the rest there are neighbours, published by falkOSS as well, and it is clear
   calendars and files. uflosc can provide the machines for it. The machines do not need it in order to run. People can
   sign in to uflosc with their kernoid account, and if kernoid is ever down, uflosc can still be operated at the
   computer it runs on.
-- #strong[#link("https://github.com/plektaro/plektaro")[plektaro] runs on top as well.] It is a home for source code and for other
-  works that several people create.
+- #strong[#link("https://plektaro.org")[plektaro] runs on top as well.] It is a home for source code and for other works that
+  several people create.
 - #strong[#link("https://omaflake.app")[omaflake] stands beside it.] It runs virtual machines on the computer one has at hand, a
   Mac included, and needs no uflosc for that. Where uflosc is present, it can include these machines. They are then a
   third source, beside its own system on bare hardware and the machines rented from a provider. plektaro is meant to
@@ -316,8 +319,9 @@ the promise: the same cloud on any hardware, so that moving from one provider to
 <sources>
 Web pages retrieved on 2026-12-30.
 
-\[1\] Amazon Web Services, #emph[VM Import/Export -- Considerations for instance export];.
-#link("https://docs.aws.amazon.com/vm-import/latest/userguide/vmexport-limits.html")
+\[1\] Amazon Web Services, #emph[VM Import/Export -- Considerations for instance export];,
+#link("https://docs.aws.amazon.com/vm-import/latest/userguide/vmexport-limits.html");, and #emph[for image export];,
+#link("https://docs.aws.amazon.com/vm-import/latest/userguide/limits-image-export.html")
 
 \[2\] Synergy Research Group, #emph[European Cloud Providers\' Local Market Share Now Holds Steady at 15%];, 24 July 2025.
 #link("https://www.srgresearch.com/articles/european-cloud-providers-local-market-share-now-holds-steady-at-15")
