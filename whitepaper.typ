@@ -4,11 +4,11 @@
 #show: uflosc.with(
   title: "uflosc",
   subtitle: [One way to run every machine and every cloud],
-  version: "0.11",
+  version: "0.12",
   date: none,
   status: "Draft",
   stand: "2026-12-30",
-  rev: "450a2be",
+  rev: "5e33dbb",
 )
 
 #emph[This paper says why uflosc exists and what it wants to become. What it can do today is in the
@@ -340,6 +340,14 @@ experts have examined them.
 the promise: the same cloud on any hardware, so that moving from one provider to another stays easy. The command is
 `ufl`.
 
+#emph[Free] and #emph[libre] are there together on purpose. In English, “free” can also mean that something costs nothing.
+“Libre” leaves no doubt that freedom is meant.
+
+The mark is a U, spoken like “you”: it is your own cloud. It is related to the signs of container software, such as
+Docker\'s whale \[32\], which carries its boxes on its back. Here the boxes are not carried but held. The U closes around
+them like a hand, and like a horseshoe, which is said to bring luck. It shelters more than boxes, too: above are the
+virtual machines and containers, and below them the hardware itself, on which uflosc can be the system.
+
 == Sources
 <sources>
 Web pages retrieved on 2026-12-30.
@@ -414,3 +422,6 @@ Web pages retrieved on 2026-12-30.
 \[30\] OpenTofu, #emph[Manifesto];. #link("https://opentofu.org/manifesto/")
 
 \[31\] heise online on the lawsuit of the association CISPE, July 2025. #link("https://heise.de/-10499054")
+
+\[32\] Docker, #emph[Media resources];, on its logo.
+#link("https://www.docker.com/company/newsroom/media-resources/")
