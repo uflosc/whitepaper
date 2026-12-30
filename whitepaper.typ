@@ -8,7 +8,7 @@
   date: none,
   status: "Draft",
   stand: "2026-12-30",
-  rev: "e3b0a10",
+  rev: "a543433",
 )
 
 #emph[This paper says why uflosc exists and what it wants to become. What it can do today is in the
@@ -268,10 +268,11 @@ changes that; it can only make it easy to choose hardware whose owner one trusts
 
 == 5. The vision
 <5-the-vision>
-A small association rents nothing. On a shelf in the club room there is a quiet little computer that does not need more
-power than a lamp. On it runs what the association needs: the web site, the mail, the calendar, the photos of the summer
-party. One evening it was installed from a stick, by someone who is no expert. A copy lies, encrypted, with a friendly
-association in the next town, and theirs lies here.
+A small association rents next to nothing. On a shelf in the club room there is a quiet little computer that does not
+need more power than a lamp. On it runs what the association needs: the web site, the mail, the calendar, the photos
+of the summer party. Only the front door stands elsewhere, a tiny rented machine through which the internet finds its
+way in. It passes everything on and cannot read it. One evening it was installed from a stick, by someone who is no
+expert. A copy lies, encrypted, with a friendly association in the next town, and theirs lies here.
 
 The association grows, and the shelf becomes too small. Someone opens the plan, chooses a provider in the region, reads
 what will happen, and agrees. The next morning everything is there. No member has noticed anything, except that it has
@@ -281,6 +282,10 @@ consultant was needed for it.
 In a clinic, the patients\' files are on machines in its own basement, and in the same picture beside them are rented
 ones for the public web site. Those who look after them learned one way of doing things. When they move to another
 hospital, they can start on the first day.
+
+A small software workshop has a Mac on a shelf, a server in the cellar and a few rented machines. All of them are in
+one picture. When somebody proposes a change, a fresh machine appears on whichever of them suits, tests the change and
+disappears again. Nobody asks any more whose computer it was.
 
 A municipal utility has room in its building and good fibre lines. It offers cloud to the businesses in town, with the
 same software as the club, every function included. It does not have to invent an interface or to lure anyone into a
